@@ -1,0 +1,34 @@
+:root {
+  /* Core Brand Palette — Contemporary Architectural Heritage */
+  --color-charcoal: #171a1b;
+  --color-charcoal-soft: #222628;
+  --color-ivory: #f2efe8;
+  --color-ivory-deep: #e6e1d6;
+  --color-bronze: #a58b65;
+  --color-bronze-dark: #876f4c;
+  --color-stone: #77766f;
+  --color-white: #ffffff;
+
+  /* Surface & Border Semantic Tokens */
+  --surface-light: var(--color-ivory);
+  --surface-elevated: var(--color-white);
+  --surface-dark: var(--color-charcoal);
+  --border-light: rgba(23, 26, 27, 0.12);
+  --border-dark: rgba(242, 239, 232, 0.14);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1320px;
+  --container-narrow: 980px;
+  --section-py-desktop: 6.5rem;
+  --section-py-mobile: 4rem;
+
+  /* Motion Durations */
+  --duration-fast: 200ms;
+  --duration-base: 380ms;
+  --duration-slow: 720ms;
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+}
