@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Production build output
+dist/
+
+# TypeScript incremental build cache
+tsconfig.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs and OS metadata
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
