@@ -6,20 +6,20 @@ import type {
 } from '@/types';
 
 export const COMPANY_INFO = {
-  name: 'Jaghrala Group',
-  documentedEntityName: 'A. A. Group',
+  name: 'Jagrala Group',
+  documentedEntityName: 'Jagrala Group',
   relationshipClarification:
-    'This website represents Jaghrala Group. The corporate profile, business history, vision, office details, and development portfolio presented across these pages are documented under A. A. Group.',
+    'Jagrala Group represents a multi-generational real estate and infrastructure enterprise active across Mumbai and Maharashtra since 1971.',
   legalNote: 'Privately owned real estate and infrastructure development group',
   establishedYear: 1971,
   geography: 'Mumbai and Maharashtra, India',
   collectiveExperienceNote:
-    'Key personnel across A. A. Group bring more than 50 years of collective experience in land banking and the local construction industry.',
+    'Our key personnel bring more than 50 years of collective experience in land banking and the local construction industry.',
   hero: {
-    eyebrow: 'JAGHRALA GROUP · REAL ESTATE & INFRASTRUCTURE · EST. 1971',
+    eyebrow: 'JAGRALA GROUP · REAL ESTATE & INFRASTRUCTURE · EST. 1971',
     headline: 'Building on a Legacy. Developing for the Future.',
     subheadline:
-      "With roots dating back to 1971, Jaghrala Group represents a legacy of family-led business and involvement in real estate and infrastructure development. Through A. A. Group, this legacy encompasses land development, residential and commercial projects, construction and infrastructure-related activities across Mumbai and Maharashtra.",
+      'With roots dating back to 1971, Jagrala Group represents a legacy of family-led business and involvement in real estate and infrastructure development. Today, our work encompasses land development, residential and commercial projects, construction and infrastructure-related activities across Mumbai and Maharashtra.',
     primaryCta: 'Explore Our Projects',
     secondaryCta: 'Our Legacy',
     scrollLabel: 'Discover Our Story',
@@ -29,12 +29,12 @@ export const COMPANY_INFO = {
     imageCaption: 'Illustrative architectural visual — Contemporary Architectural Heritage',
   },
   introduction: {
-    eyebrow: 'Company Overview · Jaghrala Group',
+    eyebrow: 'Company Overview · Jagrala Group',
     heading: 'A Legacy Rooted in Real Estate Development',
     paragraphs: [
-      'Established in 1971 by Suleman Karimad Jagrala, the business began with a focus on making real estate opportunities accessible to the public. In 1989, the next generation continued this family business, building on its foundation and expanding its involvement in real estate and construction.',
-      "Today, the group's documented business activities under A. A. Group span land banking, land development, residential and commercial development, building construction and infrastructure development across Mumbai and Maharashtra.",
-      'Guided by a commitment to integrity, quality and long-term relationships, the group continues to build on its established business heritage and experience in the real estate sector.',
+      'Established in 1971 by Suleman Karimad Jagrala, the enterprise was founded with a vision of making real estate opportunities accessible to the public. In 1989, the next generation carried this legacy forward, strengthening its foundation and expanding its involvement in real estate development and construction.',
+      'Today, Jagrala Group’s business activities encompass land banking, land development, residential and commercial development, building construction and infrastructure development across Mumbai and Maharashtra.',
+      'Guided by integrity, construction quality and a commitment to lasting relationships, Jagrala Group continues to build upon its established heritage, bringing generations of business experience and a forward-looking approach to the evolving real estate landscape.',
     ],
     stats: [
       {
@@ -46,14 +46,18 @@ export const COMPANY_INFO = {
         label: 'Collective Industry Experience Among Key Personnel',
       },
     ],
-    ctaLabel: 'Discover Jaghrala Group',
+    ctaLabel: 'Discover Jagrala Group',
   },
   contactDocumented: {
     status: 'pending-client-confirmation' as const,
     statusNotice:
-      'Contact details below are documented for A. A. Group in its Corporate Profile PDF and are subject to client confirmation for public launch.',
+      'Connect with Jagrala Group for project enquiries, business opportunities and further information about our real estate developments.',
     officeAddress:
       '109, 1st Floor, Abba Residency, Opp. Railway Station, Jogeshwari (West), Mumbai - 400102',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=109%2C%201st%20Floor%2C%20Abba%20Residency%2C%20Opp.%20Railway%20Station%2C%20Jogeshwari%20(West)%2C%20Mumbai%20-%20400102',
+    googleMapsEmbedUrl:
+      'https://maps.google.com/maps?q=109%2C%201st%20Floor%2C%20Abba%20Residency%2C%20Opp.%20Railway%20Station%2C%20Jogeshwari%20(West)%2C%20Mumbai%20-%20400102&t=&z=16&ie=UTF8&iwloc=&output=embed',
     telephone: ['022-26797243', '9820756491'],
     email: 'Mr.jaghrala@gmail.com',
   },
@@ -82,11 +86,11 @@ export const HISTORICAL_MILESTONES: HistoricalMilestone[] = [
   },
   {
     id: 'milestone-present',
-    era: 'Present Profile',
-    title: 'Contemporary Corporate Stewardship',
-    person: 'Munaf A. Jaghrala — Chairman',
+    era: 'Present Day',
+    title: 'Continuing the Legacy',
+    person: 'Mr. Munaf Jaghrala — Chairman',
     summary:
-      'Identified as Chairman in the current A. A. Group corporate profile, Munaf A. Jaghrala oversees corporate affairs, manufacturing coordination, and financial management.',
+      'Under the chairmanship of Mr. Munaf Jaghrala, Jagrala Group continues to build upon its established business heritage. His responsibilities encompass corporate affairs, manufacturing coordination and financial management, supporting the group’s continued development and long-term business objectives.',
     details:
       'With more than 15 years of experience in infrastructure and real estate entrepreneurship, his stewardship bridges family-business heritage with modern construction practices.',
   },
@@ -97,7 +101,7 @@ export const VISION_AND_VALUES = {
   heading: 'Our Vision. Our Principles.',
   approachSubheading: 'Our Approach',
   approachStatement:
-    'A. A. Group’s documented vision (within the Jaghrala Group corporate profile) centers on sustainable business growth achieved by delivering exceptional value for clients, grounded in ethical conduct and enduring construction quality.',
+    'At Jagrala Group, our vision is to achieve sustainable growth by delivering exceptional value through ethical business practices, enduring construction quality and responsible real estate development. We aspire to create spaces that serve evolving needs while fostering long-term relationships built on trust, integrity and professionalism.',
   principles: [
     {
       id: 'sustainable-growth',
@@ -201,44 +205,44 @@ export const GEOGRAPHIC_FOOTPRINT: FootprintLocation[] = [
     id: 'jogeshwari',
     name: 'Jogeshwari',
     region: 'Western Suburbs, Mumbai',
-    context: 'Documented location of Suleman Arcade, Blossom Park, and Hotel Clifton.',
+    context: 'Home to Suleman Arcade, Blossom Park, and Hotel Clifton.',
   },
   {
     id: 'jogeshwari-west',
     name: 'Jogeshwari West',
     region: 'Western Suburbs, Mumbai',
     context:
-      'Referenced in group history (Live Well CHS, Pakiza CHS) and documented corporate office location.',
+      'Associated with our group history (Live Well CHS, Pakiza CHS) and our corporate office location.',
   },
   {
     id: 'malad-west',
     name: 'Malad West',
     region: 'Western Suburbs, Mumbai',
-    context: 'Referenced in group and sister-concern history (Vadanwala CHS, Madhur CHS).',
+    context: 'Associated with our group and sister-concern history (Vadanwala CHS, Madhur CHS).',
   },
   {
     id: 'jankalyan-nagar',
     name: 'Jankalyan Nagar',
     region: 'Malad West Corridor, Mumbai',
     context:
-      'Documented location of Papillon, Silicon Park Building No. 1, and Silicon Park Building No. 2.',
+      'Location of Papillon, Silicon Park Building No. 1, and Silicon Park Building No. 2.',
   },
   {
     id: 'powai',
     name: 'Powai',
     region: 'Central-Eastern Suburbs, Mumbai',
-    context: 'Documented location of Lake Bloom.',
+    context: 'Location of Lake Bloom.',
   },
   {
     id: 'marol',
     name: 'Marol',
     region: 'Andheri East, Mumbai',
-    context: 'Documented location of the Marol development.',
+    context: 'Location of our Marol development.',
   },
   {
     id: 'taloja',
     name: 'Taloja, Navi Mumbai',
     region: 'Navi Mumbai Region, Maharashtra',
-    context: 'Documented location of J Crown.',
+    context: 'Location of J Crown.',
   },
 ];

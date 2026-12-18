@@ -76,5 +76,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Jaghrala Group production server listening on http://localhost:${PORT}`);
+  console.log(`Jagrala Group production server listening on http://localhost:${PORT}`);
 });

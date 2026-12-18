@@ -25,14 +25,14 @@ export function ProjectDetailsPage() {
     return (
       <>
         <SeoHead
-          title="Project Not Found | Jaghrala Group"
+          title="Project Not Found | Jagrala Group"
           description="The requested development record could not be located."
           path={`/projects/${slug ?? ''}`}
         />
         <PageBanner
           eyebrow="Portfolio"
           title="Project Not Found"
-          subtitle="The requested development record does not exist in our documented portfolio."
+          subtitle="The requested development could not be located in our portfolio."
           breadcrumbs={[
             { label: 'Home', to: '/' },
             { label: 'Projects', to: '/projects' },
@@ -42,7 +42,7 @@ export function ProjectDetailsPage() {
         <section className="bg-[#F2EFE8] py-20 text-center">
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 bg-[#171A1B] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE8]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#171A1B] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE8]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back to Portfolio</span>
@@ -59,10 +59,10 @@ export function ProjectDetailsPage() {
   return (
     <>
       <SeoHead
-        title={`${project.name} | Jaghrala Group`}
+        title={`${project.name} | Jagrala Group`}
         description={
           project.description ||
-          `${project.name} — documented development in the Jaghrala Group portfolio.`
+          `${project.name} — development in the Jagrala Group portfolio.`
         }
         path={`/projects/${project.slug}`}
         ogImage={project.images[0]?.src}
@@ -78,8 +78,8 @@ export function ProjectDetailsPage() {
         title={project.name}
         subtitle={
           project.location
-            ? `Documented in ${project.location}`
-            : 'Documented in the A. A. Group Corporate Profile'
+            ? `Located in ${project.location}`
+            : 'Jagrala Group Development Portfolio'
         }
         breadcrumbs={[
           { label: 'Home', to: '/' },
@@ -108,22 +108,22 @@ export function ProjectDetailsPage() {
                   {project.images.map((img, idx) => (
                     <div
                       key={img.src}
-                      className={`group relative overflow-hidden border border-[#171A1B]/12 bg-[#FFFFFF] p-3 ${
+                      className={`group relative overflow-hidden rounded-2xl border border-[#171A1B]/12 bg-[#FFFFFF] p-3 ${
                         project.images.length === 1 ? 'sm:col-span-2' : ''
                       }`}
                     >
                       <button
                         type="button"
                         onClick={() => setLightboxIndex(idx)}
-                        className="relative block w-full overflow-hidden bg-[#171A1B] text-left focus-visible:outline-2 focus-visible:outline-[#A58B65]"
+                        className="relative block w-full overflow-hidden rounded-xl bg-[#F2EFE8] text-left focus-visible:outline-2 focus-visible:outline-[#A58B65]"
                         aria-label={`Open ${project.name} image ${idx + 1} in lightbox`}
                       >
                         <img
                           src={img.src}
                           alt={img.alt}
-                          className="max-h-[540px] w-full object-contain bg-[#171A1B]/95 transition-transform duration-500 group-hover:scale-[1.02]"
+                          className="max-h-[540px] w-full object-contain bg-[#F2EFE8] transition-transform duration-500 group-hover:scale-[1.02]"
                         />
-                        <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 border border-[#F2EFE8]/30 bg-[#171A1B]/85 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F2EFE8]">
+                        <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-[#F2EFE8]/30 bg-[#171A1B]/85 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F2EFE8]">
                           <Expand className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Enlarge</span>
                         </span>
@@ -135,7 +135,7 @@ export function ProjectDetailsPage() {
                   ))}
                 </div>
               ) : (
-                <div className="flex aspect-[4/3] flex-col items-center justify-center border border-[#171A1B]/12 bg-[#FFFFFF] p-10 text-center text-[#77766F]">
+                <div className="flex aspect-[4/3] flex-col items-center justify-center rounded-2xl border border-[#171A1B]/12 bg-[#FFFFFF] p-10 text-center text-[#77766F]">
                   <Building2 className="h-10 w-10 text-[#A58B65]" aria-hidden="true" />
                   <p className="mt-3 text-xs uppercase tracking-[0.18em]">
                     Official Image Pending
@@ -145,7 +145,7 @@ export function ProjectDetailsPage() {
             </div>
 
             {/* Metadata Panel — Only documented fields */}
-            <Reveal className="lg:col-span-5 bg-[#FFFFFF] border border-[#171A1B]/12 p-7 sm:p-9 space-y-7">
+            <Reveal className="lg:col-span-5 rounded-2xl bg-[#FFFFFF] border border-[#171A1B]/12 p-7 sm:p-9 space-y-7">
               <div>
                 <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A58B65]">
                   Project Record
@@ -157,11 +157,11 @@ export function ProjectDetailsPage() {
 
               <dl className="divide-y divide-[#171A1B]/10 text-sm">
                 <div className="py-3.5 flex items-start justify-between gap-4">
-                  <dt className="text-[#77766F]">Documented Group</dt>
-                  <dd className="font-medium text-[#171A1B] text-right">A. A. Group</dd>
+                  <dt className="text-[#77766F]">Developer</dt>
+                  <dd className="font-medium text-[#171A1B] text-right">Jagrala Group</dd>
                 </div>
                 <div className="py-3.5 flex items-start justify-between gap-4">
-                  <dt className="text-[#77766F]">Source Category</dt>
+                  <dt className="text-[#77766F]">Category</dt>
                   <dd className="font-medium text-[#171A1B] text-right">
                     {project.sourceCategory}
                   </dd>
@@ -191,7 +191,7 @@ export function ProjectDetailsPage() {
                   <div className="py-3.5 flex items-start justify-between gap-4">
                     <dt className="inline-flex items-center gap-2 text-[#77766F]">
                       <Calendar className="h-4 w-4 text-[#A58B65]" aria-hidden="true" />
-                      <span>Occupation Certificate</span>
+                      <span>Delivered</span>
                     </dt>
                     <dd className="font-medium text-[#171A1B] text-right">{project.ocYear}</dd>
                   </div>
@@ -212,7 +212,7 @@ export function ProjectDetailsPage() {
               <div className="pt-2">
                 <Link
                   to={`/contact?project=${encodeURIComponent(project.name)}`}
-                  className="inline-flex w-full items-center justify-center gap-2.5 bg-[#171A1B] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE8] transition-colors hover:bg-[#A58B65] hover:text-[#171A1B]"
+                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#171A1B] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE8] transition-colors hover:bg-[#A58B65] hover:text-[#171A1B]"
                 >
                   <span>Enquire About This Development</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

@@ -43,7 +43,7 @@ export function IntroductionSection() {
             <Reveal delay={0.28}>
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2.5 border border-[#171A1B] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#171A1B] transition-colors duration-200 hover:bg-[#171A1B] hover:text-[#F2EFE8]"
+                className="inline-flex items-center gap-2.5 rounded-full border border-[#171A1B] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#171A1B] transition-colors duration-200 hover:bg-[#171A1B] hover:text-[#F2EFE8]"
               >
                 <span>{COMPANY_INFO.introduction.ctaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -52,19 +52,19 @@ export function IntroductionSection() {
           </div>
 
           <Reveal delay={0.15} className="lg:col-span-6">
-            <figure className="bg-[#FFFFFF] border border-[#171A1B]/12 p-3 sm:p-4">
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#171A1B]">
+            <figure className="overflow-hidden rounded-2xl bg-[#FFFFFF] border border-[#171A1B]/12 p-3 sm:p-4">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#171A1B]">
                 <img
                   src="/assets/projects/j-crown.jpg"
-                  alt="J Crown architectural elevation in Taloja, Navi Mumbai from the A. A. Group portfolio"
+                  alt="J Crown architectural elevation in Taloja, Navi Mumbai from the Jagrala Group portfolio"
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
               </div>
-              <figcaption className="mt-3 flex items-center justify-between px-1 text-xs text-[#77766F]">
+              <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#77766F]">
                 <span>J Crown — Taloja, Navi Mumbai</span>
                 <span className="uppercase tracking-[0.14em] text-[#A58B65]">
-                  A. A. Group Portfolio
+                  Jagrala Group Portfolio
                 </span>
               </figcaption>
             </figure>

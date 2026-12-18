@@ -16,13 +16,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     font-family: var(--font-sans);
     background-color: var(--color-ivory);
     color: var(--color-charcoal);
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     font-family: var(--font-sans);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;

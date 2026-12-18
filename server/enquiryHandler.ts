@@ -160,12 +160,12 @@ export async function processEnquirySubmission(
   const fromAddress =
     process.env.ENQUIRY_FROM_EMAIL?.trim() || process.env.SMTP_USER?.trim() || recipient;
 
-  const subject = `[Jaghrala Group Enquiry] ${data.enquiryType}${
+  const subject = `[Jagrala Group Enquiry] ${data.enquiryType}${
     data.projectName ? ` — ${data.projectName}` : ''
   }`;
 
   const textBody = [
-    `New Corporate Website Enquiry — Jaghrala Group`,
+    `New Corporate Website Enquiry — Jagrala Group`,
     `--------------------------------------------------`,
     `Name:         ${data.fullName}`,
     `Email:        ${data.email}`,
@@ -183,7 +183,7 @@ export async function processEnquirySubmission(
   const htmlBody = `
     <div style="font-family: Arial, sans-serif; color: #171A1B; max-width: 640px;">
       <h2 style="font-family: Georgia, serif; border-bottom: 1px solid #A58B65; padding-bottom: 8px;">
-        Jaghrala Group — Corporate Enquiry
+        Jagrala Group — Corporate Enquiry
       </h2>
       <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
         <tr><td style="padding: 6px 0; font-weight: bold; width: 140px;">Full Name</td><td>${escapeHtml(data.fullName)}</td></tr>
@@ -249,7 +249,7 @@ export async function processEnquirySubmission(
         ok: true,
         code: 'SENT',
         message:
-          'Thank you. Your enquiry has been received and transmitted to the Jaghrala Group team.',
+          'Thank you. Your enquiry has been received and transmitted to the Jagrala Group team.',
       },
     };
   } catch (err) {

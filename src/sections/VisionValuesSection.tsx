@@ -27,7 +27,7 @@ export function VisionValuesSection() {
             <Reveal delay={0.2}>
               <Link
                 to="/vision-and-values"
-                className="inline-flex items-center gap-2 border border-[#171A1B]/30 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#171A1B] transition-colors hover:border-[#171A1B] hover:bg-[#171A1B] hover:text-[#F2EFE8]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#171A1B]/30 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#171A1B] transition-colors hover:border-[#171A1B] hover:bg-[#171A1B] hover:text-[#F2EFE8]"
               >
                 <span>Vision &amp; Values</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

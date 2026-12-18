@@ -15,7 +15,7 @@ export function FootprintSection() {
         <SectionHeader
           eyebrow="Regional Presence"
           heading="A Development Presence Across Mumbai"
-          description="Select a locality below to review documented project and group-history associations across Mumbai and Navi Mumbai."
+          description="Select a locality below to review our developments and regional associations across Mumbai and Navi Mumbai."
           tone="light"
         />
 
@@ -28,7 +28,7 @@ export function FootprintSection() {
                   key={loc.id}
                   type="button"
                   onClick={() => setSelectedId(loc.id)}
-                  className={`flex items-start justify-between border p-5 text-left transition-all duration-200 ${
+                  className={`flex items-start justify-between rounded-xl border p-5 text-left transition-all duration-200 ${
                     active
                       ? 'border-[#171A1B] bg-[#171A1B] text-[#F2EFE8]'
                       : 'border-[#171A1B]/14 bg-[#FFFFFF] text-[#171A1B] hover:border-[#A58B65]'
@@ -56,7 +56,7 @@ export function FootprintSection() {
           </Reveal>
 
           <Reveal delay={0.12} className="lg:col-span-5 flex">
-            <div className="flex w-full flex-col justify-between border border-[#171A1B]/15 bg-[#FFFFFF] p-7 sm:p-9">
+            <div className="flex w-full flex-col justify-between rounded-2xl border border-[#171A1B]/15 bg-[#FFFFFF] p-7 sm:p-9">
               <div>
                 <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A58B65]">
                   Selected Locality
@@ -72,7 +72,7 @@ export function FootprintSection() {
               </div>
 
               <p className="mt-8 border-t border-[#171A1B]/10 pt-4 text-xs text-[#77766F]">
-                Note: Locations represent neighbourhoods documented in A. A. Group’s corporate profile rather
+                Note: Locations represent key neighbourhoods across our development footprint rather
                 than exact street plot coordinates.
               </p>
             </div>

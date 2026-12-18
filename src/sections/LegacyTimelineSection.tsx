@@ -48,14 +48,14 @@ export function LegacyTimelineSection() {
           <SectionHeader
             eyebrow="Generational Heritage"
             heading="Built Through Generations"
-            description="Three documented chapters chart the evolution of the family enterprise from its 1971 proprietorship to A. A. Group under the Jaghrala Group banner."
+            description="Discover the journey of Jagrala Group through three defining chapters, from its entrepreneurial beginnings in 1971 to the evolution of a family enterprise rooted in real estate, construction and enduring business values."
             tone="dark"
           />
 
           <Reveal delay={0.15}>
             <Link
               to="/legacy"
-              className="inline-flex items-center gap-2 border border-[#F2EFE8]/25 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE8] transition-colors hover:border-[#A58B65] hover:text-[#A58B65]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#F2EFE8]/25 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE8] transition-colors hover:border-[#A58B65] hover:text-[#A58B65]"
             >
               <span>Full Heritage Timeline</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -77,7 +77,7 @@ export function LegacyTimelineSection() {
             <Reveal
               key={stage.id}
               delay={index * 0.12}
-              className="relative flex flex-col justify-between border border-[#F2EFE8]/12 bg-[#222628]/55 p-7 sm:p-8"
+              className="relative flex flex-col justify-between rounded-2xl border border-[#F2EFE8]/12 bg-[#222628]/55 p-7 sm:p-8"
             >
               <div>
                 <div className="flex items-center justify-between">

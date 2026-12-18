@@ -15,14 +15,14 @@ export function FeaturedProjectsSection() {
           <SectionHeader
             eyebrow="Portfolio Highlights"
             heading="Developments Across Our Portfolio"
-            description="Selected past, completed, and completed/running developments documented in the A. A. Group Corporate Profile."
+            description="Explore a selection of our real estate developments, reflecting Jagrala Group’s experience across residential, commercial and infrastructure projects, with an emphasis on quality construction and thoughtful development."
             tone="light"
           />
 
           <Reveal delay={0.12}>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2.5 bg-[#171A1B] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE8] transition-colors hover:bg-[#A58B65] hover:text-[#171A1B]"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#171A1B] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE8] transition-colors hover:bg-[#A58B65] hover:text-[#171A1B]"
             >
               <span>View All Projects</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -30,7 +30,7 @@ export function FeaturedProjectsSection() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((project, idx) => (
             <Reveal key={project.id} delay={idx * 0.06}>
               <ProjectCard project={project} />

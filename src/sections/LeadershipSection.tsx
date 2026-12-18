@@ -6,10 +6,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { LEADERSHIP_MEMBERS, LEADERSHIP_SECTION_META } from '@/data/leadership';
 
 export function LeadershipSection() {
-  const featuredMember = LEADERSHIP_MEMBERS.find((m) => m.isFeatured);
-  const gridMembers = LEADERSHIP_MEMBERS.filter((m) => !m.isFeatured).sort(
-    (a, b) => a.displayOrder - b.displayOrder
-  );
+  const members = [...LEADERSHIP_MEMBERS].sort((a, b) => a.displayOrder - b.displayOrder);
 
   return (
     <section className="bg-[#F2EFE8] text-[#171A1B] py-20 sm:py-24 lg:py-28 border-b border-[#171A1B]/10">
@@ -25,7 +22,7 @@ export function LeadershipSection() {
           <Reveal delay={0.12}>
             <Link
               to="/leadership"
-              className="inline-flex items-center gap-2.5 border border-[#171A1B] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#171A1B] transition-colors hover:bg-[#171A1B] hover:text-[#F2EFE8]"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#171A1B] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#171A1B] transition-colors hover:bg-[#171A1B] hover:text-[#F2EFE8]"
             >
               <span>Leadership &amp; Management</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -33,23 +30,16 @@ export function LeadershipSection() {
           </Reveal>
         </div>
 
-        <div className="mt-14 space-y-8">
-          {featuredMember ? (
-            <LeadershipCard member={featuredMember} variant="featured" />
-          ) : null}
-
-          {gridMembers.length > 0 ? (
-            <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-              {gridMembers.map((member, index) => (
-                <LeadershipCard
-                  key={member.id}
-                  member={member}
-                  variant="grid"
-                  index={index}
-                />
-              ))}
-            </div>
-          ) : null}
+        <div
+          className={`mt-12 grid grid-cols-1 gap-7 items-stretch ${
+            members.length === 2
+              ? 'mx-auto max-w-[940px] lg:grid-cols-2'
+              : 'md:grid-cols-2 lg:grid-cols-3'
+          }`}
+        >
+          {members.map((member, index) => (
+            <LeadershipCard key={member.id} member={member} index={index} />
+          ))}
         </div>
       </div>
     </section>

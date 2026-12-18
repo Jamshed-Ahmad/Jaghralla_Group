@@ -7,7 +7,7 @@ interface BrandMarkProps {
 }
 
 /**
- * Official Jaghrala Group brand lockup using the supplied logo from `Logo Image/Logo.png`
+ * Official Jagrala Group brand lockup using the supplied logo from `Logo Image/Logo.png`
  * (processed solely to remove the flattened checkerboard background while preserving
  * exact proportions and artwork).
  */
@@ -16,24 +16,24 @@ export function BrandMark({ tone = 'dark', size = 'md', asLink = true }: BrandMa
   const subColor = tone === 'light' ? 'text-[#A58B65]' : 'text-[#77766F]';
 
   const inner = (
-    <span className="inline-flex items-center gap-3 select-none">
+    <span className="inline-flex min-w-0 items-center gap-2.5 sm:gap-3 select-none">
       <img
         src="/assets/logo/Logo-transparent.png"
-        alt="Jaghrala Group official logo"
+        alt="Jagrala Group official logo"
         className={`${
-          size === 'sm' ? 'h-10' : 'h-12'
+          size === 'sm' ? 'h-9 sm:h-10' : 'h-9 sm:h-12'
         } w-auto shrink-0 object-contain`}
       />
-      <span className="flex flex-col leading-none">
+      <span className="flex min-w-0 flex-col leading-none">
         <span
-          className={`font-display font-semibold tracking-[0.16em] uppercase ${
-            size === 'sm' ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'
+          className={`font-display font-semibold tracking-[0.12em] sm:tracking-[0.16em] uppercase ${
+            size === 'sm' ? 'text-sm sm:text-lg' : 'text-[15px] sm:text-xl'
           } ${textColor}`}
         >
-          Jaghrala Group
+          Jagrala Group
         </span>
         <span
-          className={`mt-1 text-[9px] font-medium tracking-[0.22em] uppercase ${subColor}`}
+          className={`mt-1 text-[7.5px] sm:text-[9px] font-medium tracking-[0.12em] sm:tracking-[0.22em] leading-snug uppercase ${subColor}`}
         >
           Real Estate &amp; Infrastructure · Est. 1971
         </span>
@@ -49,7 +49,7 @@ export function BrandMark({ tone = 'dark', size = 'md', asLink = true }: BrandMa
     <Link
       to="/"
       className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-[#A58B65] focus-visible:outline-offset-4"
-      aria-label="Jaghrala Group Home"
+      aria-label="Jagrala Group Home"
     >
       {inner}
     </Link>

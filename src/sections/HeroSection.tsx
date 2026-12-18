@@ -35,7 +35,7 @@ export function HeroSection() {
   return (
     <section
       ref={containerRef}
-      className="relative flex min-h-[92vh] sm:min-h-screen items-end overflow-hidden bg-[#171A1B] text-[#F2EFE8]"
+      className="relative flex min-h-[100svh] sm:min-h-screen flex-col justify-between overflow-hidden bg-[#171A1B] text-[#F2EFE8]"
     >
       {/* Background image with smooth scale reveal */}
       <motion.div
@@ -48,31 +48,35 @@ export function HeroSection() {
           ref={bgImageRef}
           src={COMPANY_INFO.hero.image}
           alt={COMPANY_INFO.hero.imageAlt}
-          className="h-[112%] w-full object-cover object-center -top-[4%] relative"
+          className="h-[112%] w-full object-cover object-[60%_center] sm:object-center -top-[4%] relative"
         />
       </motion.div>
 
       {/* Architectural dark gradient overlay */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#171A1B] via-[#171A1B]/65 to-[#171A1B]/45"
+        className="absolute inset-0 bg-[#171A1B]/30 sm:bg-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#171A1B]/85 via-[#171A1B]/40 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-[#171A1B] via-[#171A1B]/72 to-[#171A1B]/45"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-[#171A1B]/85 via-[#171A1B]/45 to-transparent"
       />
 
       {/* Main Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12 pt-36 pb-16 sm:pb-20 lg:pb-24">
-        <div className="max-w-3xl">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-between px-5 sm:px-8 lg:px-12 pt-24 pb-10 sm:pt-32 sm:pb-12">
+        <div className="my-auto max-w-2xl py-6 sm:py-10">
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-3"
+            className="inline-flex items-center gap-2 rounded-full border border-[#A58B65]/30 bg-[#171A1B]/75 px-3.5 py-1.5 backdrop-blur-sm"
           >
-            <span className="h-px w-8 sm:w-10 shrink-0 bg-[#A58B65]" aria-hidden="true" />
-            <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] sm:tracking-[0.24em] leading-relaxed uppercase text-[#A58B65]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#CBB087]" aria-hidden="true" />
+            <span className="font-sans text-[9.5px] sm:text-[11px] font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase text-[#F2EFE8]/90">
               {COMPANY_INFO.hero.eyebrow}
             </span>
           </motion.div>
@@ -81,16 +85,19 @@ export function HeroSection() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 font-display text-4xl sm:text-6xl lg:text-[4.4rem] font-medium leading-[1.04] tracking-tight text-[#FFFFFF]"
+            className="mt-5 font-display text-[2.35rem] sm:text-6xl lg:text-[4.4rem] font-medium leading-[1.08] sm:leading-[1.04] tracking-tight text-[#FFFFFF]"
           >
-            {COMPANY_INFO.hero.headline}
+            Building on a Legacy.{' '}
+            <span className="block bg-gradient-to-r from-[#E2CAA2] via-[#CBB087] to-[#A58B65] bg-clip-text text-transparent">
+              Developing for the Future.
+            </span>
           </motion.h1>
 
           <motion.p
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[#F2EFE8]/82"
+            className="mt-4 sm:mt-5 max-w-xl font-sans text-[13.5px] sm:text-base leading-[1.65] text-[#F2EFE8]/82"
           >
             {COMPANY_INFO.hero.subheadline}
           </motion.p>
@@ -99,36 +106,34 @@ export function HeroSection() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-9 flex flex-col sm:flex-row sm:items-center gap-4"
+            className="mt-7 flex flex-wrap items-center gap-3"
           >
             <Link
               to="/projects"
-              className="inline-flex items-center justify-center gap-2.5 bg-[#A58B65] px-7 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#171A1B] transition-colors duration-200 hover:bg-[#F2EFE8]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#CBB087] px-5 py-3 sm:px-7 sm:py-3.5 font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#171A1B] transition-colors duration-200 hover:bg-[#F2EFE8]"
             >
               <span>{COMPANY_INFO.hero.primaryCta}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
             <Link
               to="/legacy"
-              className="inline-flex items-center justify-center gap-2.5 border border-[#F2EFE8]/35 bg-[#171A1B]/40 px-7 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE8] backdrop-blur-sm transition-colors duration-200 hover:border-[#A58B65] hover:text-[#A58B65]"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F2EFE8]/20 bg-[#171A1B]/65 px-5 py-3 sm:px-7 sm:py-3.5 font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#F2EFE8] backdrop-blur-sm transition-colors duration-200 hover:border-[#CBB087] hover:text-[#CBB087]"
             >
               <span>{COMPANY_INFO.hero.secondaryCta}</span>
+              <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </motion.div>
         </div>
 
-        {/* Bottom bar: scroll indicator + transparent visual attribution */}
-        <div className="mt-14 pt-6 border-t border-[#F2EFE8]/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="pt-5 pr-14 sm:pr-0 border-t border-[#F2EFE8]/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 text-[11px] text-[#F2EFE8]/55">
           <a
             href="#company-introduction"
-            className="inline-flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#F2EFE8]/70 hover:text-[#A58B65] transition-colors"
+            className="inline-flex items-center gap-2 uppercase tracking-[0.18em] text-[#F2EFE8]/75 hover:text-[#CBB087] transition-colors"
           >
             <ArrowDown className="h-3.5 w-3.5 animate-bounce" aria-hidden="true" />
             <span>{COMPANY_INFO.hero.scrollLabel}</span>
           </a>
-          <p className="text-[11px] tracking-[0.08em] text-[#F2EFE8]/50">
-            {COMPANY_INFO.hero.imageCaption}
-          </p>
+          <p className="tracking-[0.06em]">{COMPANY_INFO.hero.imageCaption}</p>
         </div>
       </div>
     </section>

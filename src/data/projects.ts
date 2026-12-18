@@ -14,12 +14,12 @@ export const PROJECTS: Project[] = [
       {
         src: '/assets/projects/suleman-arcade.jpg',
         alt: 'Suleman Arcade architectural elevation in Jogeshwari',
-        caption: 'Archival architectural visual from A. A. Group Corporate Profile',
+        caption: 'Archival architectural visual — Jagrala Group Portfolio',
       },
     ],
     imageVerificationStatus: 'verified-pdf',
     description:
-      'Documented under A. A. Group’s Past Projects in Jogeshwari with architectural design by Sanjay B. Shah and an Occupation Certificate recorded in 1999.',
+      'Part of Jagrala Group’s Past Projects in Jogeshwari, designed by architect Sanjay B. Shah and delivered in 1999.',
     featured: true,
     visibility: 'public',
     verificationNotes:
@@ -38,12 +38,12 @@ export const PROJECTS: Project[] = [
       {
         src: '/assets/projects/papillon.jpg',
         alt: 'Papillon residential building perspective in Jankalyan Nagar',
-        caption: 'Archival architectural visual from A. A. Group Corporate Profile',
+        caption: 'Archival architectural visual — Jagrala Group Portfolio',
       },
     ],
     imageVerificationStatus: 'verified-pdf',
     description:
-      'Documented under A. A. Group’s Past Projects in Jankalyan Nagar, designed by architect Salil Thakre with Occupation Certificate recorded in 2004.',
+      'Part of Jagrala Group’s Past Projects in Jankalyan Nagar, designed by architect Salil Thakre and delivered in 2004.',
     featured: false,
     visibility: 'public',
     verificationNotes:
@@ -62,12 +62,12 @@ export const PROJECTS: Project[] = [
       {
         src: '/assets/projects/blossom-park.jpg',
         alt: 'Blossom Park development elevation in Jogeshwari',
-        caption: 'Architectural perspective from A. A. Group Corporate Profile',
+        caption: 'Architectural perspective — Jagrala Group Portfolio',
       },
     ],
     imageVerificationStatus: 'verified-pdf',
     description:
-      'Documented under Past Projects in Jogeshwari with architectural design by Dinesh Dalal & Association and Occupation Certificate recorded in 2009.',
+      'Part of Jagrala Group’s Past Projects in Jogeshwari, designed by Dinesh Dalal & Association and delivered in 2009.',
     featured: true,
     visibility: 'public',
     verificationNotes:
@@ -86,12 +86,12 @@ export const PROJECTS: Project[] = [
       {
         src: '/assets/projects/lake-bloom.jpg',
         alt: 'Lake Bloom building elevation in Powai',
-        caption: 'Architectural perspective from A. A. Group Corporate Profile',
+        caption: 'Architectural perspective — Jagrala Group Portfolio',
       },
     ],
     imageVerificationStatus: 'verified-pdf',
     description:
-      'Documented under Past Projects in Powai, designed by architect Anil Kalgutkar with an Occupation Certificate recorded in 2010.',
+      'Part of Jagrala Group’s Past Projects in Powai, designed by architect Anil Kalgutkar and delivered in 2010.',
     featured: true,
     visibility: 'public',
     verificationNotes:
@@ -110,12 +110,12 @@ export const PROJECTS: Project[] = [
       {
         src: '/assets/projects/silicon-park-1.jpg',
         alt: 'Silicon Park Building No. 1 facade in Jankalyan Nagar',
-        caption: 'Architectural perspective from A. A. Group Corporate Profile',
+        caption: 'Architectural perspective — Jagrala Group Portfolio',
       },
     ],
     imageVerificationStatus: 'verified-pdf',
     description:
-      'Documented under Completed Projects in Jankalyan Nagar with architectural design by Priyang Bhatt (D.P Association) and Occupation Certificate recorded in 2013.',
+      'A completed residential development in Jankalyan Nagar, designed by architect Priyang Bhatt (D.P Association) and delivered in 2013.',
     featured: true,
     visibility: 'public',
     verificationNotes:
@@ -134,12 +134,12 @@ export const PROJECTS: Project[] = [
       {
         src: '/assets/projects/silicon-park-2.jpg',
         alt: 'Silicon Park Building No. 2 elevation in Jankalyan Nagar',
-        caption: 'Architectural perspective from A. A. Group Corporate Profile',
+        caption: 'Architectural perspective — Jagrala Group Portfolio',
       },
     ],
     imageVerificationStatus: 'verified-pdf',
     description:
-      'Documented under Completed Projects in Jankalyan Nagar, designed by Priyang Bhatt with an Occupation Certificate recorded in 2018.',
+      'A completed residential development in Jankalyan Nagar, designed by architect Priyang Bhatt and delivered in 2018.',
     featured: false,
     visibility: 'public',
     verificationNotes:
@@ -158,12 +158,12 @@ export const PROJECTS: Project[] = [
       {
         src: '/assets/projects/j-crown.jpg',
         alt: 'J Crown evening architectural view in Taloja, Navi Mumbai',
-        caption: 'Architectural perspective from A. A. Group Corporate Profile',
+        caption: 'Architectural perspective — Jagrala Group Portfolio',
       },
     ],
     imageVerificationStatus: 'verified-pdf',
     description:
-      'Documented under Completed Projects in Taloja, Navi Mumbai with architectural design by Sybil & Associates. Occupation Certificate year is not provided in the company profile.',
+      'A residential development in Taloja, Navi Mumbai with architectural design by Sybil & Associates.',
     featured: true,
     visibility: 'public',
     verificationNotes:
@@ -182,17 +182,17 @@ export const PROJECTS: Project[] = [
       {
         src: '/assets/projects/hotel-clifton-day.jpg',
         alt: 'Hotel Clifton daytime tower elevation in Jogeshwari',
-        caption: 'Daytime architectural perspective from A. A. Group Corporate Profile',
+        caption: 'Daytime architectural perspective — Jagrala Group Portfolio',
       },
       {
         src: '/assets/projects/hotel-clifton-night.jpg',
         alt: 'Hotel Clifton illuminated night facade in Jogeshwari',
-        caption: 'Evening facade visual from A. A. Group Corporate Profile',
+        caption: 'Evening facade visual — Jagrala Group Portfolio',
       },
     ],
     imageVerificationStatus: 'verified-pdf',
     description:
-      'Grouped in the source corporate profile under Completed / Running Projects in Jogeshwari, designed by Adam Air (Zaman) with an Occupation Certificate recorded in 2020.',
+      'A commercial and hospitality development in Jogeshwari, designed by Adam Air (Zaman) and delivered in 2020.',
     featured: true,
     visibility: 'public',
     verificationNotes:
@@ -211,12 +211,12 @@ export const PROJECTS: Project[] = [
       {
         src: '/assets/projects/marol.jpg',
         alt: 'Marol development architectural elevation in Marol, Mumbai',
-        caption: 'Architectural perspective from A. A. Group Corporate Profile',
+        caption: 'Architectural perspective — Jagrala Group Portfolio',
       },
     ],
     imageVerificationStatus: 'verified-pdf',
     description:
-      'Grouped under Completed / Running Projects in the company profile, located at Marol, Mumbai with architectural design by Ashish Bhatt. Current completion status and OC year await client confirmation.',
+      'A development in Marol, Mumbai with architectural design by Ashish Bhatt.',
     featured: false,
     visibility: 'public',
     verificationNotes:
@@ -235,12 +235,12 @@ export const PROJECTS: Project[] = [
       {
         src: '/assets/projects/silicon-park-3.jpg',
         alt: 'Silicon Park No. 3 high-rise architectural perspective',
-        caption: 'Architectural perspective from A. A. Group Corporate Profile',
+        caption: 'Architectural perspective — Jagrala Group Portfolio',
       },
     ],
     imageVerificationStatus: 'verified-pdf',
     description:
-      'Grouped under Completed / Running Projects in the company profile, designed by architect Nilesh Makwana. Specific site location, OC year, and individual completion status are not provided in the source profile.',
+      'A residential development in the Jagrala Group portfolio with architectural design by Nilesh Makwana.',
     featured: false,
     visibility: 'public',
     verificationNotes:
@@ -259,12 +259,12 @@ export const PROJECTS: Project[] = [
       {
         src: '/assets/projects/orca-heights.jpg',
         alt: 'Orca Heights residential tower architectural perspective',
-        caption: 'Architectural perspective from A. A. Group Corporate Profile',
+        caption: 'Architectural perspective — Jagrala Group Portfolio',
       },
     ],
     imageVerificationStatus: 'verified-pdf',
     description:
-      'Grouped under Completed / Running Projects in the company profile, designed by architect Shrikant Vichare. Specific site location, OC year, and individual completion status are not provided in the source profile.',
+      'A development in the Jagrala Group portfolio with architectural design by Shrikant Vichare.',
     featured: false,
     visibility: 'public',
     verificationNotes:

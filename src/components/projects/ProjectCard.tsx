@@ -1,4 +1,4 @@
-import { ArrowUpRight, Building2, Calendar, MapPin, Compass } from 'lucide-react';
+import { ArrowUpRight, Building2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Project } from '@/types';
 
@@ -8,12 +8,17 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const primaryImage = project.images[0];
+  const badgeText = project.ocYear
+    ? `Delivered ${project.ocYear}`
+    : project.sourceCategory === 'Completed / Running Projects'
+      ? 'Completed / Running'
+      : project.sourceCategory;
 
   return (
-    <article className="group flex flex-col bg-[#FFFFFF] border border-[#171A1B]/12 transition-colors duration-300 hover:border-[#A58B65]">
+    <article className="group relative overflow-hidden rounded-2xl bg-[#171A1B] shadow-[0_14px_34px_-16px_rgba(23,26,27,0.35)] transition-transform duration-300 hover:-translate-y-1">
       <Link
         to={`/projects/${project.slug}`}
-        className="relative block aspect-[4/3] overflow-hidden bg-[#E6E1D6]"
+        className="relative block aspect-[4/5] w-full overflow-hidden bg-[#E6E1D6]"
         aria-label={`View details for ${project.name}`}
       >
         {primaryImage ? (
@@ -21,7 +26,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             src={primaryImage.src}
             alt={primaryImage.alt}
             loading="lazy"
-            className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-[#77766F]">
@@ -31,67 +36,38 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </span>
           </div>
         )}
+
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171A1B]/55 via-transparent to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-65"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0F10]/92 via-[#0D0F10]/28 to-transparent"
         />
-        <span className="absolute left-4 top-4 border border-[#F2EFE8]/30 bg-[#171A1B]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F2EFE8] backdrop-blur-sm">
-          {project.sourceCategory}
-        </span>
-      </Link>
 
-      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-        <div>
-          <h3 className="font-display text-2xl font-medium text-[#171A1B] group-hover:text-[#876F4C] transition-colors">
-            <Link to={`/projects/${project.slug}`}>{project.name}</Link>
-          </h3>
-
-          <dl className="mt-4 space-y-2 text-sm text-[#77766F]">
-            {project.location ? (
-              <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A58B65]" aria-hidden="true" />
-                <div>
-                  <dt className="sr-only">Location</dt>
-                  <dd className="text-[#171A1B]/85">{project.location}</dd>
-                </div>
-              </div>
-            ) : null}
-
-            {project.architect ? (
-              <div className="flex items-start gap-2.5">
-                <Compass className="mt-0.5 h-4 w-4 shrink-0 text-[#A58B65]" aria-hidden="true" />
-                <div>
-                  <dt className="sr-only">Architect</dt>
-                  <dd>Architect: {project.architect}</dd>
-                </div>
-              </div>
-            ) : null}
-
-            {project.ocYear ? (
-              <div className="flex items-start gap-2.5">
-                <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#A58B65]" aria-hidden="true" />
-                <div>
-                  <dt className="sr-only">Occupation Certificate Year</dt>
-                  <dd>OC: {project.ocYear}</dd>
-                </div>
-              </div>
-            ) : null}
-          </dl>
-        </div>
-
-        <div className="mt-6 pt-5 border-t border-[#171A1B]/10 flex items-center justify-between">
-          <Link
-            to={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#171A1B] group-hover:text-[#A58B65] transition-colors"
+        <div className="absolute inset-x-3.5 top-3.5 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center rounded-full bg-[#FFFFFF]/95 px-3 py-1 text-[11px] font-semibold tracking-[0.02em] text-[#171A1B] shadow-sm backdrop-blur-sm">
+            {badgeText}
+          </span>
+          <span
+            aria-hidden="true"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FFFFFF]/95 text-[#171A1B] shadow-sm backdrop-blur-sm transition-all duration-200 group-hover:bg-[#A58B65] group-hover:text-[#FFFFFF]"
           >
-            <span>View Details</span>
-            <ArrowUpRight
-              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
-          </Link>
+            <ArrowUpRight className="h-4 w-4" />
+          </span>
         </div>
-      </div>
+
+        <div className="absolute inset-x-4 bottom-4 text-left">
+          <h3 className="font-sans text-lg font-bold leading-snug text-[#FFFFFF] drop-shadow-sm">
+            {project.name}
+          </h3>
+          {project.location ? (
+            <p className="mt-0.5 text-xs font-medium text-[#F2EFE8]/90">{project.location}</p>
+          ) : null}
+          {project.architect ? (
+            <p className="mt-0.5 text-[11px] text-[#F2EFE8]/75">
+              Architect: {project.architect}
+            </p>
+          ) : null}
+        </div>
+      </Link>
     </article>
   );
 }

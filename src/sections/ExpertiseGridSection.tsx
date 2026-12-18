@@ -31,7 +31,7 @@ export function ExpertiseGridSection() {
           <Reveal delay={0.12}>
             <Link
               to="/expertise"
-              className="inline-flex items-center gap-2 border border-[#171A1B]/30 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#171A1B] transition-colors hover:border-[#171A1B] hover:bg-[#171A1B] hover:text-[#F2EFE8]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#171A1B]/30 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#171A1B] transition-colors hover:border-[#171A1B] hover:bg-[#171A1B] hover:text-[#F2EFE8]"
             >
               <span>Explore Our Expertise</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -46,10 +46,10 @@ export function ExpertiseGridSection() {
               <Reveal
                 key={item.id}
                 delay={idx * 0.06}
-                className="group bg-[#FFFFFF] border border-[#171A1B]/12 p-7 sm:p-8 transition-colors duration-300 hover:border-[#A58B65]"
+                className="group rounded-2xl bg-[#FFFFFF] border border-[#171A1B]/12 p-7 sm:p-8 transition-colors duration-300 hover:border-[#A58B65]"
               >
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex h-11 w-11 items-center justify-center border border-[#A58B65]/40 bg-[#F2EFE8] text-[#876F4C]">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#A58B65]/40 bg-[#F2EFE8] text-[#876F4C]">
                     <Icon className="h-5 w-5 stroke-[1.5]" aria-hidden="true" />
                   </span>
                   <span className="font-display text-lg text-[#77766F]">

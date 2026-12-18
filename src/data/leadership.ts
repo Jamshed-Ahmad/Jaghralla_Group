@@ -1,7 +1,7 @@
 import type { LeadershipMember } from '@/types';
 
 /**
- * Structured Leadership & Management directory for Jaghrala Group.
+ * Structured Leadership & Management directory for Jagrala Group.
  *
  * CLIENT EDITABILITY GUIDE:
  * To update an existing member or add a new member:
@@ -16,9 +16,9 @@ export const LEADERSHIP_SECTION_META = {
   eyebrow: 'Executive Governance',
   title: 'Our Leadership & Management',
   subtitle:
-    'Stewardship guiding Jaghrala Group across real estate development and corporate operations.',
+    'Stewardship guiding Jagrala Group across real estate development and corporate operations.',
   demoNotice:
-    'Demo Presentation: Confirmed leadership records are presented below. Additional biographies, portraits, and designations will be incorporated following client review.',
+    'Executive stewardship guiding Jagrala Group’s real estate, construction, and corporate operations across Mumbai and Maharashtra.',
 };
 
 export const LEADERSHIP_MEMBERS: LeadershipMember[] = [
@@ -26,49 +26,27 @@ export const LEADERSHIP_MEMBERS: LeadershipMember[] = [
     id: 'chairman-munaf-jaghrala',
     roleLabel: 'Chairman',
     category: 'Chairman',
-    name: 'Mr. Munaf A. Jaghrala',
+    name: 'Mr. Munaf Jaghrala',
     designation: 'Chairman',
-    portraitPath: null,
-    portraitAlt: 'Portrait of Mr. Munaf A. Jaghrala, Chairman of Jaghrala Group',
-    biography: null,
-    placeholderText: 'Profile Coming Soon',
+    portraitPath: '/assets/team/munaf-jaghrala.jpg',
+    portraitAlt: 'Portrait of Mr. Munaf Jaghrala, Chairman of Jagrala Group',
+    biography:
+      'Serving as Chairman of Jagrala Group, Mr. Munaf Jaghrala oversees corporate affairs, manufacturing coordination, and financial management. Bringing more than 15 years of experience in infrastructure and real estate entrepreneurship, his stewardship bridges the family enterprise’s 1971 founding heritage with modern residential, commercial, and infrastructure development across Mumbai and Maharashtra.',
+    placeholderText: '',
     isFeatured: true,
-    displayOrder: 2,
-  },
-  {
-    id: 'founder',
-    roleLabel: 'Founder',
-    category: 'Founder',
-    name: null,
-    designation: 'Founder',
-    portraitPath: null,
-    biography: null,
-    placeholderText: 'Profile Coming Soon',
-    isFeatured: false,
     displayOrder: 1,
   },
   {
     id: 'management-mansoor-jaghrala',
     roleLabel: 'Management',
     category: 'Management',
-    name: 'Mansoor Jaghrala',
-    designation: null,
-    portraitPath: null,
+    name: 'Mr. Mansur Jagrala',
+    designation: 'Director',
+    portraitPath: '/assets/team/mansur-jaghrala.jpg',
+    portraitAlt: 'Portrait of Director Mr. Mansur Jagrala, Jagrala Group',
     biography: null,
-    placeholderText: 'Profile Coming Soon',
+    placeholderText: '',
     isFeatured: false,
-    displayOrder: 3,
-  },
-  {
-    id: 'additional-team-member',
-    roleLabel: 'Leadership & Team',
-    category: 'Team Member',
-    name: null,
-    designation: null,
-    portraitPath: null,
-    biography: null,
-    placeholderText: 'Details to Be Announced',
-    isFeatured: false,
-    displayOrder: 4,
+    displayOrder: 2,
   },
 ];

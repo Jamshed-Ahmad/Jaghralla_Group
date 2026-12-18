@@ -27,7 +27,7 @@ const enquirySchema = z.object({
     .min(10, 'Please share a short summary of your enquiry (at least 10 characters).')
     .max(3000),
   consent: z.boolean().refine((v) => v === true, {
-    message: 'Please confirm consent for Jaghrala Group to respond to your enquiry.',
+    message: 'Please confirm consent for Jagrala Group to respond to your enquiry.',
   }),
   website: z.string().optional(),
 });
@@ -121,7 +121,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
           type: 'success',
           message:
             payload.message ||
-            'Your enquiry has been transmitted to the Jaghrala Group team.',
+            'Your enquiry has been transmitted to the Jagrala Group team.',
         });
         reset({
           fullName: '',
@@ -163,7 +163,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
   };
 
   return (
-    <div className="bg-[#FFFFFF] border border-[#171A1B]/12 p-6 sm:p-10">
+    <div className="rounded-2xl bg-[#FFFFFF] border border-[#171A1B]/12 p-6 sm:p-10">
       <div className="mb-8">
         <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A58B65]">
           Corporate Enquiry Desk
@@ -179,7 +179,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
       {serviceStatus && !serviceStatus.configured ? (
         <div
           role="status"
-          className="mb-8 flex items-start gap-3.5 border border-[#A58B65]/50 bg-[#F2EFE8] p-4 text-sm text-[#171A1B]"
+          className="mb-8 flex items-start gap-3.5 rounded-xl border border-[#A58B65]/50 bg-[#F2EFE8] p-4 text-sm text-[#171A1B]"
         >
           <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#876F4C]" aria-hidden="true" />
           <div className="space-y-1">
@@ -223,7 +223,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
               placeholder="Your full name"
               aria-invalid={Boolean(errors.fullName)}
               aria-describedby={errors.fullName ? 'fullName-error' : undefined}
-              className="mt-2 w-full border border-[#171A1B]/20 bg-[#F2EFE8]/40 px-4 py-3 text-sm text-[#171A1B] placeholder:text-[#77766F]/65 focus:border-[#A58B65] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
+              className="mt-2 w-full rounded-xl border border-[#171A1B]/20 bg-[#F2EFE8]/40 px-4 py-3 text-sm text-[#171A1B] placeholder:text-[#77766F]/65 focus:border-[#A58B65] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
               {...register('fullName')}
             />
             {errors.fullName ? (
@@ -247,7 +247,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
               placeholder="name@company.com"
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'email-error' : undefined}
-              className="mt-2 w-full border border-[#171A1B]/20 bg-[#F2EFE8]/40 px-4 py-3 text-sm text-[#171A1B] placeholder:text-[#77766F]/65 focus:border-[#A58B65] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
+              className="mt-2 w-full rounded-xl border border-[#171A1B]/20 bg-[#F2EFE8]/40 px-4 py-3 text-sm text-[#171A1B] placeholder:text-[#77766F]/65 focus:border-[#A58B65] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
               {...register('email')}
             />
             {errors.email ? (
@@ -273,7 +273,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
               placeholder="+91 98XXX XXXXX"
               aria-invalid={Boolean(errors.phone)}
               aria-describedby={errors.phone ? 'phone-error' : undefined}
-              className="mt-2 w-full border border-[#171A1B]/20 bg-[#F2EFE8]/40 px-4 py-3 text-sm text-[#171A1B] placeholder:text-[#77766F]/65 focus:border-[#A58B65] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
+              className="mt-2 w-full rounded-xl border border-[#171A1B]/20 bg-[#F2EFE8]/40 px-4 py-3 text-sm text-[#171A1B] placeholder:text-[#77766F]/65 focus:border-[#A58B65] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
               {...register('phone')}
             />
             {errors.phone ? (
@@ -293,7 +293,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
             <select
               id="enquiryType"
               aria-invalid={Boolean(errors.enquiryType)}
-              className="mt-2 w-full border border-[#171A1B]/20 bg-[#F2EFE8]/40 px-4 py-3 text-sm text-[#171A1B] focus:border-[#A58B65] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
+              className="mt-2 w-full rounded-xl border border-[#171A1B]/20 bg-[#F2EFE8]/40 px-4 py-3 text-sm text-[#171A1B] focus:border-[#A58B65] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
               {...register('enquiryType')}
             >
               <option value="General Business Enquiry">General Business Enquiry</option>
@@ -316,7 +316,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
               id="projectName"
               type="text"
               placeholder="e.g., J Crown, Silicon Park, Hotel Clifton"
-              className="mt-2 w-full border border-[#171A1B]/20 bg-[#F2EFE8]/40 px-4 py-3 text-sm text-[#171A1B] placeholder:text-[#77766F]/65 focus:border-[#A58B65] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
+              className="mt-2 w-full rounded-xl border border-[#171A1B]/20 bg-[#F2EFE8]/40 px-4 py-3 text-sm text-[#171A1B] placeholder:text-[#77766F]/65 focus:border-[#A58B65] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
               {...register('projectName')}
             />
           </div>
@@ -335,7 +335,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
             placeholder="Please outline your enquiry..."
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? 'message-error' : undefined}
-            className="mt-2 w-full border border-[#171A1B]/20 bg-[#F2EFE8]/40 px-4 py-3 text-sm text-[#171A1B] placeholder:text-[#77766F]/65 focus:border-[#A58B65] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
+            className="mt-2 w-full rounded-xl border border-[#171A1B]/20 bg-[#F2EFE8]/40 px-4 py-3 text-sm text-[#171A1B] placeholder:text-[#77766F]/65 focus:border-[#A58B65] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
             {...register('message')}
           />
           {errors.message ? (
@@ -355,7 +355,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
               {...register('consent')}
             />
             <span className="text-xs leading-relaxed text-[#77766F]">
-              I consent to Jaghrala Group using the information provided above solely to review and
+              I consent to Jagrala Group using the information provided above solely to review and
               respond to this enquiry.
             </span>
           </label>
@@ -370,7 +370,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
           <div
             role="status"
             aria-live="polite"
-            className={`flex items-start gap-3 border p-4 text-sm ${
+            className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${
               feedback.type === 'success'
                 ? 'border-emerald-700/30 bg-emerald-50 text-emerald-950'
                 : feedback.type === 'unavailable'
@@ -399,7 +399,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-[#171A1B] px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE8] transition-colors hover:bg-[#A58B65] hover:text-[#171A1B] disabled:opacity-60 disabled:cursor-not-allowed"
+          className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-[#171A1B] px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#F2EFE8] transition-colors hover:bg-[#A58B65] hover:text-[#171A1B] disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <>

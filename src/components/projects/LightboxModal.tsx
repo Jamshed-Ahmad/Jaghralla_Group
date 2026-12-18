@@ -77,7 +77,7 @@ export function LightboxModal({
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="inline-flex items-center justify-center border border-[#F2EFE8]/25 p-2.5 text-[#F2EFE8] hover:border-[#A58B65] hover:text-[#A58B65] transition-colors"
+              className="inline-flex items-center justify-center rounded-full border border-[#F2EFE8]/25 p-2.5 text-[#F2EFE8] hover:border-[#A58B65] hover:text-[#A58B65] transition-colors"
               aria-label="Close image lightbox"
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -92,7 +92,7 @@ export function LightboxModal({
               <button
                 type="button"
                 onClick={() => onChangeIndex((currentIndex - 1 + images.length) % images.length)}
-                className="absolute left-2 sm:left-4 z-10 border border-[#F2EFE8]/25 bg-[#171A1B]/80 p-3 text-[#F2EFE8] hover:border-[#A58B65] hover:text-[#A58B65] transition-colors"
+                className="absolute left-2 sm:left-4 z-10 rounded-full border border-[#F2EFE8]/25 bg-[#171A1B]/80 p-3 text-[#F2EFE8] hover:border-[#A58B65] hover:text-[#A58B65] transition-colors"
                 aria-label="Previous project image"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -102,14 +102,14 @@ export function LightboxModal({
             <img
               src={activeImage.src}
               alt={activeImage.alt}
-              className="max-h-[74vh] max-w-full object-contain border border-[#F2EFE8]/10 bg-[#171A1B]"
+              className="max-h-[74vh] max-w-full rounded-2xl object-contain border border-[#F2EFE8]/10 bg-[#171A1B]"
             />
 
             {images.length > 1 ? (
               <button
                 type="button"
                 onClick={() => onChangeIndex((currentIndex + 1) % images.length)}
-                className="absolute right-2 sm:right-4 z-10 border border-[#F2EFE8]/25 bg-[#171A1B]/80 p-3 text-[#F2EFE8] hover:border-[#A58B65] hover:text-[#A58B65] transition-colors"
+                className="absolute right-2 sm:right-4 z-10 rounded-full border border-[#F2EFE8]/25 bg-[#171A1B]/80 p-3 text-[#F2EFE8] hover:border-[#A58B65] hover:text-[#A58B65] transition-colors"
                 aria-label="Next project image"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />

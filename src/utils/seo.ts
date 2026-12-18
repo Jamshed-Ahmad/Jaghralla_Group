@@ -25,9 +25,9 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
 
 export function useSeoHead({ title, description, path, breadcrumbs, ogImage }: SeoConfig) {
   useEffect(() => {
-    const fullTitle = title.includes('Jaghrala Group')
+    const fullTitle = title.includes('Jagrala Group')
       ? title
-      : `${title} | Jaghrala Group`;
+      : `${title} | Jagrala Group`;
     document.title = fullTitle;
 
     upsertMeta('name', 'description', description);
@@ -63,7 +63,7 @@ export function useSeoHead({ title, description, path, breadcrumbs, ogImage }: S
     const orgSchema: Record<string, unknown> = {
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: 'Jaghrala Group',
+      name: 'Jagrala Group',
       foundingDate: '1971',
       description:
         'Privately owned real estate and infrastructure development group active across Mumbai and Maharashtra, India.',

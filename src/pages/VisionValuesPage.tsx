@@ -9,8 +9,8 @@ export function VisionValuesPage() {
   return (
     <>
       <SeoHead
-        title="Vision & Values | Jaghrala Group"
-        description="Jaghrala Group’s documented vision emphasizes sustainable growth, client value, integrity, honesty, fairness, quality-focused development, and customer satisfaction."
+        title="Vision & Values | Jagrala Group"
+        description="Jagrala Group’s vision emphasizes sustainable growth, client value, integrity, honesty, fairness, quality-focused development, and customer satisfaction."
         path="/vision-and-values"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -32,7 +32,7 @@ export function VisionValuesPage() {
               <SectionHeader
                 eyebrow={VISION_AND_VALUES.approachSubheading}
                 heading="Ethos Guiding Every Development"
-                description="Our documented principles reflect an enduring commitment to ethical governance, client satisfaction, and high-quality residential and commercial infrastructure."
+                description="Our principles reflect an enduring commitment to ethical governance, client satisfaction, and high-quality residential and commercial infrastructure."
                 tone="light"
               />
             </div>
@@ -42,7 +42,7 @@ export function VisionValuesPage() {
                 <Reveal
                   key={principle.id}
                   delay={idx * 0.06}
-                  className="bg-[#FFFFFF] border border-[#171A1B]/12 p-7 flex flex-col justify-between"
+                  className="rounded-2xl bg-[#FFFFFF] border border-[#171A1B]/12 p-7 flex flex-col justify-between"
                 >
                   <div>
                     <span className="font-display text-2xl text-[#A58B65]">0{idx + 1}</span>

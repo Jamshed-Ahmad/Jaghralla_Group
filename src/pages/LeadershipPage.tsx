@@ -8,16 +8,13 @@ import { LEADERSHIP_MEMBERS, LEADERSHIP_SECTION_META } from '@/data/leadership';
 import { EnquiryCtaSection } from '@/sections/EnquiryCtaSection';
 
 export function LeadershipPage() {
-  const featuredMember = LEADERSHIP_MEMBERS.find((m) => m.isFeatured);
-  const gridMembers = LEADERSHIP_MEMBERS.filter((m) => !m.isFeatured).sort(
-    (a, b) => a.displayOrder - b.displayOrder
-  );
+  const members = [...LEADERSHIP_MEMBERS].sort((a, b) => a.displayOrder - b.displayOrder);
 
   return (
     <>
       <SeoHead
-        title="Our Leadership & Management | Jaghrala Group"
-        description="Meet the leadership and management structure of Jaghrala Group, chaired by Mr. Munaf A. Jaghrala."
+        title="Our Leadership & Management | Jagrala Group"
+        description="Meet the leadership and management structure of Jagrala Group, chaired by Mr. Munaf Jaghrala."
         path="/leadership"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -37,44 +34,31 @@ export function LeadershipPage() {
           <Reveal>
             <div
               role="note"
-              className="flex items-start gap-3.5 border border-[#A58B65]/45 bg-[#FFFFFF] px-5 py-4 text-xs sm:text-sm text-[#77766F]"
+              className="flex items-start gap-3.5 rounded-2xl border border-[#A58B65]/45 bg-[#FFFFFF] px-5 py-4 text-xs sm:text-sm text-[#77766F]"
             >
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#A58B65]" aria-hidden="true" />
               <p>{LEADERSHIP_SECTION_META.demoNotice}</p>
             </div>
           </Reveal>
 
-          {featuredMember ? (
-            <div className="space-y-6">
-              <SectionHeader
-                eyebrow="Chairman"
-                heading="Executive Stewardship"
-                tone="light"
-              />
-              <LeadershipCard member={featuredMember} variant="featured" />
+          <div className="space-y-8">
+            <SectionHeader
+              eyebrow="Executive Leadership"
+              heading="Chairman & Management Directory"
+              tone="light"
+            />
+            <div
+              className={`grid grid-cols-1 gap-7 items-stretch ${
+                members.length === 2
+                  ? 'mx-auto max-w-[940px] lg:grid-cols-2'
+                  : 'md:grid-cols-2 lg:grid-cols-3'
+              }`}
+            >
+              {members.map((member, index) => (
+                <LeadershipCard key={member.id} member={member} index={index} />
+              ))}
             </div>
-          ) : null}
-
-          {gridMembers.length > 0 ? (
-            <div className="pt-4 space-y-8">
-              <SectionHeader
-                eyebrow="Leadership Directory"
-                heading="Founder & Management Structure"
-                description="Additional names, official designations, photographs, and profiles will be populated following client confirmation."
-                tone="light"
-              />
-              <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-                {gridMembers.map((member, index) => (
-                  <LeadershipCard
-                    key={member.id}
-                    member={member}
-                    variant="grid"
-                    index={index}
-                  />
-                ))}
-              </div>
-            </div>
-          ) : null}
+          </div>
         </div>
       </section>
 

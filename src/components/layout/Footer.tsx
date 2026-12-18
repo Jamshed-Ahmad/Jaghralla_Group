@@ -83,11 +83,21 @@ export function Footer() {
           {/* Documented Contact Block */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#A58B65]">
-              A. A. Group Office
+              Jagrala Group
             </h3>
             <div className="space-y-3 text-sm text-[#F2EFE8]/75">
               <p className="leading-relaxed">
                 {COMPANY_INFO.contactDocumented.officeAddress}
+              </p>
+              <p>
+                <a
+                  href={COMPANY_INFO.contactDocumented.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#A58B65] hover:text-[#F2EFE8] transition-colors"
+                >
+                  View on Google Maps →
+                </a>
               </p>
               <p>
                 <span className="text-[#F2EFE8]/50">Tel: </span>
@@ -98,8 +108,8 @@ export function Footer() {
                 <span>{COMPANY_INFO.contactDocumented.email}</span>
               </p>
               <p className="pt-1 text-[11px] leading-relaxed text-[#F2EFE8]/50 border-t border-[#F2EFE8]/10">
-                Contact details as recorded in the A. A. Group Corporate Profile PDF; pending
-                client verification for live public correspondence.
+                Connect with Jagrala Group for project enquiries, business opportunities and further
+                information about our real estate developments.
               </p>
             </div>
           </div>
@@ -108,8 +118,8 @@ export function Footer() {
         {/* Bottom Legal Bar */}
         <div className="mt-14 pt-8 border-t border-[#F2EFE8]/12 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between text-xs text-[#F2EFE8]/55">
           <p>
-            © {currentYear} Jaghrala Group. All rights reserved. Information presented reflects
-            documented company records.
+            © {currentYear} Jagrala Group. All rights reserved. Real Estate &amp; Infrastructure
+            Development across Mumbai &amp; Maharashtra.
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <Link to="/privacy-policy" className="hover:text-[#F2EFE8] transition-colors">
