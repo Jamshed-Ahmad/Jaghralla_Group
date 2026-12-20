@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import type { ProjectImage } from '@/types';
 
@@ -69,6 +69,7 @@ export function LightboxModal({
           >
             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
               <button
+                ref={closeRef}
                 type="button"
                 onClick={onClose}
                 className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#F2EFE8]/25 bg-[#171A1B]/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2EFE8] hover:border-[#A58B65] hover:text-[#A58B65] transition-colors"
@@ -84,15 +85,6 @@ export function LightboxModal({
                 ) : null}
               </div>
             </div>
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={onClose}
-              className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#F2EFE8]/25 bg-[#171A1B]/80 p-2.5 text-[#F2EFE8] hover:border-[#A58B65] hover:text-[#A58B65] transition-colors"
-              aria-label="Close image lightbox"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
           </div>
 
           <div

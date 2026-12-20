@@ -1,5 +1,14 @@
-import type { Connect, Plugin } from 'vite';
+import { loadEnv, type Connect, type Plugin } from 'vite';
 import { getEnquiryServiceStatus, processEnquirySubmission } from './server/enquiryHandler';
+
+function syncEnvToProcess(mode: string) {
+  const loaded = loadEnv(mode, process.cwd(), '');
+  for (const [key, value] of Object.entries(loaded)) {
+    if (process.env[key] === undefined) {
+      process.env[key] = value;
+    }
+  }
+}
 
 function attachEnquiryMiddleware(middlewares: Connect.Server) {
   middlewares.use('/api/health', (_req, res) => {
@@ -48,9 +57,11 @@ export function enquiryApiPlugin(): Plugin {
   return {
     name: 'aa-group-enquiry-api',
     configureServer(server) {
+      syncEnvToProcess(server.config.mode);
       attachEnquiryMiddleware(server.middlewares);
     },
     configurePreviewServer(server) {
+      syncEnvToProcess(server.config.mode);
       attachEnquiryMiddleware(server.middlewares);
     },
   };

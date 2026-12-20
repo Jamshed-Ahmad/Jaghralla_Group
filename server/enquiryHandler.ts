@@ -57,14 +57,13 @@ function checkRateLimit(clientKey: string): boolean {
   return true;
 }
 
+const DEFAULT_ENQUIRY_RECIPIENT = 'ajshrey6@gmail.com';
+const DEFAULT_SMTP_HOST = 'smtp.gmail.com';
+
 function getMissingEmailConfig(): { provider: 'smtp' | 'resend'; missing: string[] } {
   const provider =
     process.env.ENQUIRY_EMAIL_PROVIDER?.toLowerCase() === 'resend' ? 'resend' : 'smtp';
   const missing: string[] = [];
-
-  if (!process.env.ENQUIRY_RECIPIENT_EMAIL?.trim()) {
-    missing.push('ENQUIRY_RECIPIENT_EMAIL');
-  }
 
   if (provider === 'resend') {
     if (!process.env.RESEND_API_KEY?.trim()) {
@@ -74,7 +73,6 @@ function getMissingEmailConfig(): { provider: 'smtp' | 'resend'; missing: string
       missing.push('ENQUIRY_FROM_EMAIL');
     }
   } else {
-    if (!process.env.SMTP_HOST?.trim()) missing.push('SMTP_HOST');
     if (!process.env.SMTP_USER?.trim()) missing.push('SMTP_USER');
     if (!process.env.SMTP_PASS?.trim()) missing.push('SMTP_PASS');
   }
@@ -156,7 +154,7 @@ export async function processEnquirySubmission(
     };
   }
 
-  const recipient = process.env.ENQUIRY_RECIPIENT_EMAIL!.trim();
+  const recipient = process.env.ENQUIRY_RECIPIENT_EMAIL?.trim() || DEFAULT_ENQUIRY_RECIPIENT;
   const fromAddress =
     process.env.ENQUIRY_FROM_EMAIL?.trim() || process.env.SMTP_USER?.trim() || recipient;
 
@@ -222,10 +220,11 @@ export async function processEnquirySubmission(
         throw new Error(`Resend API error (${res.status})`);
       }
     } else {
+      const smtpHost = process.env.SMTP_HOST?.trim() || DEFAULT_SMTP_HOST;
       const port = Number(process.env.SMTP_PORT || '587');
       const secure = process.env.SMTP_SECURE === 'true' || port === 465;
       const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
+        host: smtpHost,
         port,
         secure,
         auth: {

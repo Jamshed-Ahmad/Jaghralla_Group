@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle, CheckCircle2, Info, Loader2, Send } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Info, Loader2, Mail, Send } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -44,6 +44,29 @@ interface SubmissionFeedback {
   type: 'success' | 'unavailable' | 'error';
   message: string;
   missingConfig?: string[];
+  mailtoHref?: string;
+}
+
+const ENQUIRY_RECIPIENT_FALLBACK = 'ajshrey6@gmail.com';
+
+function buildEnquiryMailto(values: EnquiryFormValues): string {
+  const subject = `[Jagrala Group Enquiry] ${values.enquiryType}${
+    values.projectName ? ` - ${values.projectName}` : ''
+  }`;
+  const body = [
+    `Name: ${values.fullName}`,
+    `Email: ${values.email}`,
+    `Phone: ${values.phone}`,
+    `Enquiry Type: ${values.enquiryType}`,
+    values.projectName ? `Project: ${values.projectName}` : null,
+    '',
+    'Message:',
+    values.message,
+  ]
+    .filter((line): line is string => line !== null)
+    .join('\n');
+
+  return `mailto:${ENQUIRY_RECIPIENT_FALLBACK}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 interface EnquiryFormProps {
@@ -140,9 +163,9 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
         setFeedback({
           type: 'unavailable',
           message:
-            payload?.message ||
-            'Online enquiry dispatch is currently unavailable because server email credentials have not yet been configured.',
+            'Direct server email delivery is not activated yet. You can send this enquiry directly via your email app below.',
           missingConfig: payload?.missingConfig,
+          mailtoHref: buildEnquiryMailto(values),
         });
         return;
       }
@@ -157,7 +180,8 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
       setFeedback({
         type: 'unavailable',
         message:
-          'Unable to reach the enquiry delivery endpoint. Ensure the backend API and mail environment variables are configured.',
+          'Direct server email delivery is currently unreachable. You can send this enquiry directly via your email app below.',
+        mailtoHref: buildEnquiryMailto(values),
       });
     }
   };
@@ -187,9 +211,8 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
               Email Delivery Pending Server Configuration
             </p>
             <p className="text-xs leading-relaxed text-[#77766F]">
-              Client-side and server-side validation are active, however automated email dispatch is
-              currently paused until SMTP or Resend credentials and the verified recipient address
-              are configured on the server.
+              Direct automated server email delivery is pending mail-server credentials. Submitting
+              this form will prepare a pre-filled enquiry message ready to send from your email app.
             </p>
           </div>
         </div>
@@ -385,12 +408,16 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
             ) : (
               <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-700" aria-hidden="true" />
             )}
-            <div className="space-y-1">
+            <div className="space-y-2.5">
               <p className="font-medium">{feedback.message}</p>
-              {feedback.missingConfig && feedback.missingConfig.length > 0 ? (
-                <p className="text-xs text-[#77766F]">
-                  Missing server configuration: {feedback.missingConfig.join(', ')}
-                </p>
+              {feedback.mailtoHref ? (
+                <a
+                  href={feedback.mailtoHref}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#171A1B] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2EFE8] transition-colors hover:bg-[#A58B65] hover:text-[#171A1B]"
+                >
+                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Send via Email App</span>
+                </a>
               ) : null}
             </div>
           </div>
