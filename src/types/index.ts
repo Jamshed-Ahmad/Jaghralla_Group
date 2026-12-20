@@ -5,6 +5,7 @@ export type ProjectSourceCategory =
 
 export type ProjectVerificationStatus =
   | 'Completed (OC Documented)'
+  | 'Running'
   | 'Status Pending Client Confirmation';
 
 export type ImageVerificationStatus =
@@ -26,7 +27,7 @@ export interface Project {
   architect: string | null;
   ocYear: number | null;
   sourceCategory: ProjectSourceCategory;
-  currentStatus: ProjectVerificationStatus;
+  currentStatus: ProjectVerificationStatus | null;
   images: ProjectImage[];
   imageVerificationStatus: ImageVerificationStatus;
   description: string | null;

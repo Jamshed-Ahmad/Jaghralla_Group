@@ -62,7 +62,7 @@ Primary Source of Truth: `A A GROUP - MUNAF A. JAGHRALA.pdf` (12-page Corporate 
 Documented on Page 12 of `A A GROUP - MUNAF A. JAGHRALA.pdf` and displayed transparently with a "pending client confirmation" notice:
 - **Office Address:** 109, 1st Floor, Abba Residency, Opp. Railway Station, Jogeshwari (West), Mumbai - 400102
 - **Telephone:** 022-26797243 / 9820756491
-- **Email:** `Mr.jaghrala@gmail.com`
+- **Email:** `mr.jaghrala@gmail.com`
 - **Social Media Links:** None documented in the profile; none added or invented.
 
 ---

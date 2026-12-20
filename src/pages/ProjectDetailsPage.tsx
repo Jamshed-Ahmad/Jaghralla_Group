@@ -3,12 +3,11 @@ import {
   ArrowUpRight,
   Building2,
   Calendar,
-  Compass,
   Expand,
   MapPin,
 } from 'lucide-react';
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { LightboxModal } from '@/components/projects/LightboxModal';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { PageBanner } from '@/components/ui/PageBanner';
@@ -18,6 +17,10 @@ import { PROJECTS } from '@/data/projects';
 
 export function ProjectDetailsPage() {
   const { slug } = useParams<{ slug: string }>();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const cameFromProjects =
+    (location.state as { fromPath?: string } | null)?.fromPath === '/projects';
   const project = PROJECTS.find((p) => p.slug === slug);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -91,13 +94,24 @@ export function ProjectDetailsPage() {
       <section className="bg-[#F2EFE8] py-14 sm:py-20 border-b border-[#171A1B]/10">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="mb-8">
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#77766F] hover:text-[#171A1B] transition-colors"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>Back to All Projects</span>
-            </Link>
+            {cameFromProjects ? (
+              <button
+                type="button"
+                onClick={() => navigate(-1)}
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#77766F] hover:text-[#171A1B] transition-colors"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Back to All Projects</span>
+              </button>
+            ) : (
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#77766F] hover:text-[#171A1B] transition-colors"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Back to All Projects</span>
+              </Link>
+            )}
           </div>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
@@ -177,16 +191,6 @@ export function ProjectDetailsPage() {
                   </div>
                 ) : null}
 
-                {project.architect ? (
-                  <div className="py-3.5 flex items-start justify-between gap-4">
-                    <dt className="inline-flex items-center gap-2 text-[#77766F]">
-                      <Compass className="h-4 w-4 text-[#A58B65]" aria-hidden="true" />
-                      <span>Architect</span>
-                    </dt>
-                    <dd className="font-medium text-[#171A1B] text-right">{project.architect}</dd>
-                  </div>
-                ) : null}
-
                 {project.ocYear ? (
                   <div className="py-3.5 flex items-start justify-between gap-4">
                     <dt className="inline-flex items-center gap-2 text-[#77766F]">
@@ -197,10 +201,14 @@ export function ProjectDetailsPage() {
                   </div>
                 ) : null}
 
-                <div className="py-3.5 flex items-start justify-between gap-4">
-                  <dt className="text-[#77766F]">Verification Status</dt>
-                  <dd className="font-medium text-[#171A1B] text-right">{project.currentStatus}</dd>
-                </div>
+                {project.currentStatus ? (
+                  <div className="py-3.5 flex items-start justify-between gap-4">
+                    <dt className="text-[#77766F]">Verification Status</dt>
+                    <dd className="font-medium text-[#171A1B] text-right">
+                      {project.currentStatus}
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
 
               {project.description ? (

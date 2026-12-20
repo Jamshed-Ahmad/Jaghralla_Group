@@ -59,7 +59,7 @@ export const COMPANY_INFO = {
     googleMapsEmbedUrl:
       'https://maps.google.com/maps?q=109%2C%201st%20Floor%2C%20Abba%20Residency%2C%20Opp.%20Railway%20Station%2C%20Jogeshwari%20(West)%2C%20Mumbai%20-%20400102&t=&z=16&ie=UTF8&iwloc=&output=embed',
     telephone: ['022-26797243', '9820756491'],
-    email: 'Mr.jaghrala@gmail.com',
+    email: 'mr.jaghrala@gmail.com',
   },
 };
 
@@ -90,7 +90,7 @@ export const HISTORICAL_MILESTONES: HistoricalMilestone[] = [
     title: 'Continuing the Legacy',
     person: 'Mr. Munaf Jaghrala — Chairman',
     summary:
-      'Under the chairmanship of Mr. Munaf Jaghrala, Jagrala Group continues to build upon its established business heritage. His responsibilities encompass corporate affairs, manufacturing coordination and financial management, supporting the group’s continued development and long-term business objectives.',
+      'Under the Chairmanship of Akbar Suleman Jagrala, Jagrala Group continues to build upon its established business heritage. His responsibilities encompass corporate affairs, manufacturing coordination and financial management, supporting the group’s continued development and long-term business objectives.',
     details:
       'With more than 15 years of experience in infrastructure and real estate entrepreneurship, his stewardship bridges family-business heritage with modern construction practices.',
   },

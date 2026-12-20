@@ -1,5 +1,5 @@
 import { ArrowUpRight, Building2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import type { Project } from '@/types';
 
 interface ProjectCardProps {
@@ -7,17 +7,21 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const location = useLocation();
   const primaryImage = project.images[0];
   const badgeText = project.ocYear
     ? `Delivered ${project.ocYear}`
-    : project.sourceCategory === 'Completed / Running Projects'
-      ? 'Completed / Running'
-      : project.sourceCategory;
+    : project.currentStatus === 'Running'
+      ? 'Running'
+      : project.sourceCategory === 'Completed / Running Projects'
+        ? 'Completed / Running'
+        : project.sourceCategory;
 
   return (
     <article className="group relative overflow-hidden rounded-2xl bg-[#171A1B] shadow-[0_14px_34px_-16px_rgba(23,26,27,0.35)] transition-transform duration-300 hover:-translate-y-1">
       <Link
         to={`/projects/${project.slug}`}
+        state={{ fromPath: location.pathname }}
         className="relative block aspect-[4/5] w-full overflow-hidden bg-[#E6E1D6]"
         aria-label={`View details for ${project.name}`}
       >
@@ -60,11 +64,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </h3>
           {project.location ? (
             <p className="mt-0.5 text-xs font-medium text-[#F2EFE8]/90">{project.location}</p>
-          ) : null}
-          {project.architect ? (
-            <p className="mt-0.5 text-[11px] text-[#F2EFE8]/75">
-              Architect: {project.architect}
-            </p>
           ) : null}
         </div>
       </Link>

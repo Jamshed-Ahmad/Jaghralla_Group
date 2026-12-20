@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Search, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { SeoHead } from '@/components/ui/SeoHead';
@@ -8,10 +9,25 @@ import { GROUP_HISTORY_REFERENCES } from '@/data/company';
 import { PROJECT_CATEGORIES, PROJECTS, type ProjectFilterOption } from '@/data/projects';
 import { EnquiryCtaSection } from '@/sections/EnquiryCtaSection';
 
+function parseCategory(value: string | null): ProjectFilterOption {
+  if (value && (PROJECT_CATEGORIES as readonly string[]).includes(value)) {
+    return value as ProjectFilterOption;
+  }
+  return 'All Projects';
+}
+
 export function ProjectsPage() {
-  const [selectedCategory, setSelectedCategory] = useState<ProjectFilterOption>('All Projects');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedCategory = parseCategory(searchParams.get('category'));
+  const searchQuery = searchParams.get('q') ?? '';
   const prefersReducedMotion = useReducedMotion();
+
+  const updateFilters = (nextCategory: ProjectFilterOption, nextQuery: string) => {
+    const params = new URLSearchParams();
+    if (nextCategory !== 'All Projects') params.set('category', nextCategory);
+    if (nextQuery) params.set('q', nextQuery);
+    setSearchParams(params, { replace: true });
+  };
 
   const visibleProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -23,8 +39,7 @@ export function ProjectsPage() {
       if (!q) return true;
       return (
         project.name.toLowerCase().includes(q) ||
-        (project.location && project.location.toLowerCase().includes(q)) ||
-        (project.architect && project.architect.toLowerCase().includes(q))
+        (project.location && project.location.toLowerCase().includes(q))
       );
     });
   }, [selectedCategory, searchQuery]);
@@ -64,7 +79,7 @@ export function ProjectsPage() {
                     key={category}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setSelectedCategory(category)}
+                    onClick={() => updateFilters(category, searchQuery)}
                     className={`rounded-full px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] border transition-colors duration-200 ${
                       active
                         ? 'border-[#171A1B] bg-[#171A1B] text-[#F2EFE8]'
@@ -79,7 +94,7 @@ export function ProjectsPage() {
 
             <div className="relative w-full lg:w-80">
               <label htmlFor="project-search" className="sr-only">
-                Search projects by name, location, or architect
+                Search projects by name or location
               </label>
               <Search
                 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#77766F]"
@@ -89,14 +104,14 @@ export function ProjectsPage() {
                 id="project-search"
                 type="search"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search project, location, architect..."
+                onChange={(e) => updateFilters(selectedCategory, e.target.value)}
+                placeholder="Search project or location..."
                 className="w-full rounded-full border border-[#171A1B]/18 bg-[#FFFFFF] pl-10 pr-9 py-2.5 text-sm text-[#171A1B] placeholder:text-[#77766F]/70 focus:border-[#A58B65] focus:outline-none"
               />
               {searchQuery ? (
                 <button
                   type="button"
-                  onClick={() => setSearchQuery('')}
+                  onClick={() => updateFilters(selectedCategory, '')}
                   aria-label="Clear search"
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#77766F] hover:text-[#171A1B]"
                 >
@@ -148,10 +163,7 @@ export function ProjectsPage() {
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  setSelectedCategory('All Projects');
-                  setSearchQuery('');
-                }}
+                onClick={() => updateFilters('All Projects', '')}
                 className="mt-6 rounded-full border border-[#171A1B] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#171A1B] hover:bg-[#171A1B] hover:text-[#F2EFE8] transition-colors"
               >
                 Reset Filters

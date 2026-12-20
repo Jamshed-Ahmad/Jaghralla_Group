@@ -153,7 +153,7 @@ export const PROJECTS: Project[] = [
     architect: 'Sybil & Associates',
     ocYear: null,
     sourceCategory: 'Completed Projects',
-    currentStatus: 'Status Pending Client Confirmation',
+    currentStatus: null,
     images: [
       {
         src: '/assets/projects/j-crown.jpg',
@@ -206,7 +206,7 @@ export const PROJECTS: Project[] = [
     architect: 'Ashish Bhatt',
     ocYear: null,
     sourceCategory: 'Completed / Running Projects',
-    currentStatus: 'Status Pending Client Confirmation',
+    currentStatus: null,
     images: [
       {
         src: '/assets/projects/marol.jpg',
@@ -230,7 +230,7 @@ export const PROJECTS: Project[] = [
     architect: 'Nilesh Makwana',
     ocYear: null,
     sourceCategory: 'Completed / Running Projects',
-    currentStatus: 'Status Pending Client Confirmation',
+    currentStatus: 'Running',
     images: [
       {
         src: '/assets/projects/silicon-park-3.jpg',
@@ -254,7 +254,7 @@ export const PROJECTS: Project[] = [
     architect: 'Shrikant Vichare',
     ocYear: null,
     sourceCategory: 'Completed / Running Projects',
-    currentStatus: 'Status Pending Client Confirmation',
+    currentStatus: 'Running',
     images: [
       {
         src: '/assets/projects/orca-heights.jpg',
