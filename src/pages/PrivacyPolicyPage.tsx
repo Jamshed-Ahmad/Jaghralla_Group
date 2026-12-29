@@ -5,8 +5,8 @@ export function PrivacyPolicyPage() {
   return (
     <>
       <SeoHead
-        title="Privacy Policy | Jaghrala Group"
-        description="Read how Jaghrala Group collects, handles, and protects information submitted through corporate website enquiries."
+        title="Privacy Policy | Jagrala Group Official Website"
+        description="Read the Jagrala Group (Jaghrala Group) privacy policy detailing how enquiry form contact details are handled for corporate business correspondence."
         path="/privacy-policy"
         breadcrumbs={[
           { name: 'Home', path: '/' },

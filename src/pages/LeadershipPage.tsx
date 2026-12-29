@@ -13,8 +13,8 @@ export function LeadershipPage() {
   return (
     <>
       <SeoHead
-        title="Leadership & Management | Jaghrala Group"
-        description="Meet the executive leadership guiding Jaghrala Group’s real estate developments and corporate operations across Mumbai and Maharashtra."
+        title="Jagrala Group Leadership | Chairman & Management Team"
+        description="Meet Jagrala Group (Jaghrala Group) leadership in Mumbai, chaired by Mr. Munaf Jaghrala alongside Director Mr. Mansur Jagrala guiding company operations."
         path="/leadership"
         ogImage="/assets/team/munaf-jaghrala.jpg"
         breadcrumbs={[

@@ -17,8 +17,8 @@ export function AboutPage() {
   return (
     <>
       <SeoHead
-        title="About Jaghrala Group | Real Estate Developers Since 1971"
-        description="Learn about Jaghrala Group, a privately owned real estate and infrastructure development enterprise active across Mumbai and Maharashtra since 1971."
+        title="About Jagrala Group | Real Estate Legacy Since 1971"
+        description="Learn about Jagrala Group (Jaghrala Group), a privately owned Mumbai real estate and infrastructure development company active across Maharashtra since 1971."
         path="/about"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -91,6 +91,8 @@ export function AboutPage() {
                     <img
                       src="/assets/logo/Logo-transparent.png"
                       alt="Official Jagrala Group logo"
+                      width={1155}
+                      height={1085}
                       decoding="async"
                       className="h-full w-full object-contain"
                     />

@@ -4,6 +4,8 @@ import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/navigation/Header';
 import { FloatingContactActions } from '@/components/ui/FloatingContactActions';
 
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 interface LayoutProps {
   children: ReactNode;
 }
@@ -65,7 +67,7 @@ export function Layout({ children }: LayoutProps) {
     };
   }, []);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const { key, pathname, hash } = location;
     const prevPathname = prevPathnameRef.current;
     prevPathnameRef.current = pathname;

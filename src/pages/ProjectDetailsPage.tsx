@@ -28,8 +28,8 @@ export function ProjectDetailsPage() {
     return (
       <>
         <SeoHead
-          title="Project Not Found | Jaghrala Group"
-          description="The requested development record could not be located."
+          title="Project Not Found | Jagrala Group"
+          description="The requested development record could not be located on the official Jagrala Group website."
           path={`/projects/${slug ?? ''}`}
           noIndex
         />
@@ -60,14 +60,26 @@ export function ProjectDetailsPage() {
     (p) => p.id !== project.id && p.sourceCategory === project.sourceCategory
   ).slice(0, 3);
 
+  const titleLocation =
+    project.location && !project.location.toLowerCase().includes(project.name.toLowerCase())
+      ? `${project.name} (${project.location})`
+      : project.location
+        ? `${project.location} Development`
+        : project.name;
+
+  const baseDesc =
+    project.description ||
+    `${project.name} is a real estate development in the Jagrala Group portfolio.`;
+  const seoDescription =
+    baseDesc.length >= 115
+      ? baseDesc
+      : `${baseDesc} Explore development details on Jagrala Group (Jaghrala Group).`;
+
   return (
     <>
       <SeoHead
-        title={`${project.name}${project.location ? ` (${project.location})` : ''} | Jaghrala Group`}
-        description={
-          project.description ||
-          `${project.name} — real estate development in the Jaghrala Group portfolio.`
-        }
+        title={`${titleLocation} | Jagrala Group`}
+        description={seoDescription}
         path={`/projects/${project.slug}`}
         ogImage={project.images[0]?.src}
         breadcrumbs={[
@@ -136,7 +148,10 @@ export function ProjectDetailsPage() {
                         <img
                           src={img.src}
                           alt={img.alt}
-                          className="max-h-[540px] w-full object-contain bg-[#F2EFE8] transition-transform duration-500 group-hover:scale-[1.02]"
+                          width={img.width}
+                          height={img.height}
+                          decoding="async"
+                          className="h-auto max-h-[540px] w-full object-contain bg-[#F2EFE8] transition-transform duration-500 group-hover:scale-[1.02]"
                         />
                         <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-[#F2EFE8]/30 bg-[#171A1B]/85 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F2EFE8]">
                           <Expand className="h-3.5 w-3.5" aria-hidden="true" />

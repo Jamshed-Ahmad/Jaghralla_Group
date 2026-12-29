@@ -7,8 +7,8 @@ export function NotFoundPage() {
   return (
     <>
       <SeoHead
-        title="Page Not Found | Jaghrala Group"
-        description="The requested page on the Jaghrala Group website could not be found."
+        title="Page Not Found | Jagrala Group"
+        description="The requested page on the official Jagrala Group (Jaghrala Group) website could not be found."
         path="/404"
         noIndex
       />

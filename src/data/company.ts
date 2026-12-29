@@ -9,7 +9,7 @@ export const COMPANY_INFO = {
   name: 'Jagrala Group',
   documentedEntityName: 'Jagrala Group',
   relationshipClarification:
-    'Jagrala Group represents a multi-generational real estate and infrastructure enterprise active across Mumbai and Maharashtra since 1971.',
+    'Jagrala Group (also searched as Jaghrala Group) represents a multi-generational real estate and infrastructure enterprise active across Mumbai and Maharashtra since 1971.',
   legalNote: 'Privately owned real estate and infrastructure development group',
   establishedYear: 1971,
   geography: 'Mumbai and Maharashtra, India',

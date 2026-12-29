@@ -9,8 +9,8 @@ export function LegacyPage() {
   return (
     <>
       <SeoHead
-        title="Our Legacy & Heritage Since 1971 | Jaghrala Group"
-        description="Explore the generational real estate heritage of Jaghrala Group from Suleman Karimad Jagrala in 1971 and Akbar Suleman Jagrala in 1989 to Chairman Munaf Jaghrala."
+        title="Jagrala Group Legacy | Real Estate History Since 1971"
+        description="Explore the Jagrala Group (Jaghrala Group) family enterprise journey from 1971 in Mumbai through three generations of real estate and construction work."
         path="/legacy"
         breadcrumbs={[
           { name: 'Home', path: '/' },

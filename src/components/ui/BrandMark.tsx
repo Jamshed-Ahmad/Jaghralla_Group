@@ -20,6 +20,8 @@ export function BrandMark({ tone = 'dark', size = 'md', asLink = true }: BrandMa
       <img
         src="/assets/logo/Logo-transparent.png"
         alt="Jagrala Group official logo"
+        width={1155}
+        height={1085}
         decoding="async"
         className={`${
           size === 'sm' ? 'h-9 sm:h-10' : 'h-9 sm:h-12'

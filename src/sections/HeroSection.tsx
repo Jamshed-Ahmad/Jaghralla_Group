@@ -48,7 +48,9 @@ export function HeroSection() {
           ref={bgImageRef}
           src={COMPANY_INFO.hero.image}
           alt={COMPANY_INFO.hero.imageAlt}
-          fetchPriority="high"
+          width={1344}
+          height={756}
+          loading="eager"
           decoding="async"
           className="h-[112%] w-full object-cover object-[60%_center] sm:object-center -top-[4%] relative"
         />

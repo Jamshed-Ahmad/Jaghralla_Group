@@ -47,8 +47,8 @@ export function ProjectsPage() {
   return (
     <>
       <SeoHead
-        title="Real Estate Projects Portfolio | Jaghrala Group"
-        description="Explore Jaghrala Group’s residential, commercial, and infrastructure developments across Jogeshwari, Jankalyan Nagar, Powai, Marol, and Taloja, Navi Mumbai."
+        title="Jagrala Group Projects | Mumbai Real Estate Portfolio"
+        description="Browse real estate projects by Jagrala Group (Jaghrala Group) across Jogeshwari, Jankalyan Nagar, Powai, Marol, and Taloja in Mumbai and Navi Mumbai, India."
         path="/projects"
         ogImage="/assets/projects/j-crown.jpg"
         breadcrumbs={[

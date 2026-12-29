@@ -17,6 +17,8 @@ export interface ProjectImage {
   src: string;
   alt: string;
   caption?: string;
+  width?: number;
+  height?: number;
 }
 
 export interface Project {
@@ -78,6 +80,8 @@ export interface LeadershipMember {
   designation: string | null;
   portraitPath: string | null;
   portraitAlt?: string;
+  portraitWidth?: number;
+  portraitHeight?: number;
   biography: string | null;
   placeholderText: string;
   isFeatured?: boolean;

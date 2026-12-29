@@ -5,8 +5,8 @@ export function TermsPage() {
   return (
     <>
       <SeoHead
-        title="Terms & Disclaimer | Jaghrala Group"
-        description="Review the terms of use, project portfolio classifications, and visual disclosures for the Jaghrala Group website."
+        title="Terms & Disclaimer | Jagrala Group Official Website"
+        description="Review terms of use, project portfolio classifications, and visual material disclosures for the official Jagrala Group (Jaghrala Group) web platform."
         path="/terms"
         breadcrumbs={[
           { name: 'Home', path: '/' },

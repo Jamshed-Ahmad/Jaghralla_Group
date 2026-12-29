@@ -105,7 +105,10 @@ export function LightboxModal({
             <img
               src={activeImage.src}
               alt={activeImage.alt}
-              className="max-h-full max-w-full rounded-2xl object-contain border border-[#F2EFE8]/10 bg-[#171A1B]"
+              width={activeImage.width}
+              height={activeImage.height}
+              decoding="async"
+              className="h-auto max-h-full w-auto max-w-full rounded-2xl object-contain border border-[#F2EFE8]/10 bg-[#171A1B]"
             />
 
             {images.length > 1 ? (

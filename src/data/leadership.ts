@@ -30,6 +30,8 @@ export const LEADERSHIP_MEMBERS: LeadershipMember[] = [
     designation: 'Chairman',
     portraitPath: '/assets/team/munaf-jaghrala.jpg',
     portraitAlt: 'Portrait of Mr. Munaf Jaghrala, Chairman of Jagrala Group',
+    portraitWidth: 1167,
+    portraitHeight: 1348,
     biography:
       'Serving as Chairman of Jagrala Group, Mr. Munaf Jaghrala oversees corporate affairs, manufacturing coordination, and financial management. Bringing more than 15 years of experience in infrastructure and real estate entrepreneurship, his stewardship bridges the family enterprise’s 1971 founding heritage with modern residential, commercial, and infrastructure development across Mumbai and Maharashtra.',
     placeholderText: '',
@@ -44,6 +46,8 @@ export const LEADERSHIP_MEMBERS: LeadershipMember[] = [
     designation: 'Director',
     portraitPath: '/assets/team/mansur-jaghrala.jpg',
     portraitAlt: 'Portrait of Director Mr. Mansur Jagrala, Jagrala Group',
+    portraitWidth: 1151,
+    portraitHeight: 1366,
     biography: null,
     placeholderText: '',
     isFeatured: false,

@@ -29,6 +29,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <img
             src={primaryImage.src}
             alt={primaryImage.alt}
+            width={primaryImage.width}
+            height={primaryImage.height}
             loading="lazy"
             decoding="async"
             className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"

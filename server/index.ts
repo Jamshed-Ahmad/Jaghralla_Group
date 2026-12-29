@@ -39,16 +39,24 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Serve static production assets from dist/
+  // Serve static production assets and prerendered pages from dist/
   const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
   let filePath = path.join(DIST_DIR, safePath === '/' ? 'index.html' : safePath);
+  let statusCode = 200;
 
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    filePath = path.join(DIST_DIR, 'index.html');
+    const htmlCandidate = path.join(DIST_DIR, `${safePath.replace(/^[/\\]+/, '')}.html`);
+    if (fs.existsSync(htmlCandidate) && !fs.statSync(htmlCandidate).isDirectory()) {
+      filePath = htmlCandidate;
+    } else {
+      const notFoundPath = path.join(DIST_DIR, '404.html');
+      filePath = fs.existsSync(notFoundPath) ? notFoundPath : path.join(DIST_DIR, 'index.html');
+      statusCode = fs.existsSync(notFoundPath) ? 404 : 200;
+    }
   }
 
   const ext = path.extname(filePath).toLowerCase();
-  res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+  res.writeHead(statusCode, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
   fs.createReadStream(filePath).pipe(res);
 });
 

@@ -57,6 +57,8 @@ export function IntroductionSection() {
                 <img
                   src="/assets/projects/j-crown.jpg"
                   alt="J Crown architectural elevation in Taloja, Navi Mumbai from the Jagrala Group portfolio"
+                  width={1433}
+                  height={1098}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover"
