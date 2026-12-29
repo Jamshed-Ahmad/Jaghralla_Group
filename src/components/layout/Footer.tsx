@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BrandMark } from '@/components/ui/BrandMark';
+import { SocialLinks } from '@/components/ui/SocialLinks';
 import { COMPANY_INFO } from '@/data/company';
 import { PROJECTS } from '@/data/projects';
 
@@ -32,6 +33,7 @@ export function Footer() {
             <p className="text-xs tracking-[0.14em] uppercase text-[#A58B65]">
               Mumbai &amp; Maharashtra, India
             </p>
+            <SocialLinks className="pt-1" />
           </div>
 
           {/* Main Navigation */}

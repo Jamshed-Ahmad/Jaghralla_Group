@@ -5,6 +5,7 @@ import { OfficeMapPanel } from '@/components/ui/OfficeMapPanel';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { Reveal } from '@/components/ui/Reveal';
 import { SeoHead } from '@/components/ui/SeoHead';
+import { SocialLinks } from '@/components/ui/SocialLinks';
 import { COMPANY_INFO } from '@/data/company';
 
 export function ContactPage() {
@@ -14,8 +15,8 @@ export function ContactPage() {
   return (
     <>
       <SeoHead
-        title="Contact Jagrala Group | Jogeshwari West Mumbai Office"
-        description="Contact Jagrala Group (Jaghrala Group) at our Jogeshwari West, Mumbai office for real estate project enquiries, business partnerships, and company details."
+        title="Contact Jagrala Group | Malad West Mumbai Office"
+        description="Contact Jagrala Group (Jaghrala Group) at our Malad West, Mumbai office for real estate project enquiries, business partnerships, and company details."
         path="/contact"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -96,9 +97,17 @@ export function ContactPage() {
                     </div>
                   </div>
 
-                  <p className="border-t border-[#F2EFE8]/15 pt-5 text-xs leading-relaxed text-[#F2EFE8]/60">
-                    {COMPANY_INFO.contactDocumented.statusNotice}
-                  </p>
+                  <div className="border-t border-[#F2EFE8]/15 pt-5 space-y-4">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.16em] text-[#F2EFE8]/55">
+                        Connect With Us
+                      </p>
+                      <SocialLinks className="mt-2.5" />
+                    </div>
+                    <p className="text-xs leading-relaxed text-[#F2EFE8]/60">
+                      {COMPANY_INFO.contactDocumented.statusNotice}
+                    </p>
+                  </div>
                 </div>
               </Reveal>
 

@@ -80,20 +80,21 @@ export function buildResolvedSeoData({
     description:
       'Real estate and infrastructure development group active across Mumbai and Maharashtra, India since 1971.',
     email: COMPANY_INFO.contactDocumented.email,
-    telephone: ['+91-22-26797243', '+91-9820756491'],
+    telephone: ['+91-9833490858'],
     address: {
       '@type': 'PostalAddress',
       streetAddress:
-        '109, 1st Floor, Abba Residency, Opp. Railway Station, Jogeshwari (West)',
+        'Office No. 103, Orca Heights, Gonsalves Compound, Marve Road, Malad West',
       addressLocality: 'Mumbai',
       addressRegion: 'Maharashtra',
-      postalCode: '400102',
+      postalCode: '400095',
       addressCountry: 'IN',
     },
     areaServed: {
       '@type': 'Place',
       name: COMPANY_INFO.geography,
     },
+    sameAs: [COMPANY_INFO.socialLinks.instagram, COMPANY_INFO.socialLinks.facebook],
   };
 
   const websiteSchema: Record<string, unknown> = {

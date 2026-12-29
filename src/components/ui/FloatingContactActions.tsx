@@ -3,7 +3,7 @@ import { COMPANY_INFO } from '@/data/company';
 
 const MOBILE_DIGITS =
   COMPANY_INFO.contactDocumented.telephone.find((num) => /^\d{10}$/.test(num.replace(/\D/g, ''))) ??
-  '9820756491';
+  '9833490858';
 const CLEAN_MOBILE = MOBILE_DIGITS.replace(/\D/g, '');
 const TEL_HREF = `tel:+91${CLEAN_MOBILE}`;
 const WHATSAPP_MESSAGE = encodeURIComponent(

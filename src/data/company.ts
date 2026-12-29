@@ -53,13 +53,17 @@ export const COMPANY_INFO = {
     statusNotice:
       'Connect with Jagrala Group for project enquiries, business opportunities and further information about our real estate developments.',
     officeAddress:
-      '109, 1st Floor, Abba Residency, Opp. Railway Station, Jogeshwari (West), Mumbai - 400102',
+      'Office No. 103, Orca Heights, Gonsalves Compound, Marve Road, Malad West, Mumbai - 400095',
     googleMapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=109%2C%201st%20Floor%2C%20Abba%20Residency%2C%20Opp.%20Railway%20Station%2C%20Jogeshwari%20(West)%2C%20Mumbai%20-%20400102',
+      'https://www.google.com/maps/search/?api=1&query=Office%20No.%20103%2C%20Orca%20Heights%2C%20Gonsalves%20Compound%2C%20Marve%20Road%2C%20Malad%20West%2C%20Mumbai%20-%20400095',
     googleMapsEmbedUrl:
-      'https://maps.google.com/maps?q=109%2C%201st%20Floor%2C%20Abba%20Residency%2C%20Opp.%20Railway%20Station%2C%20Jogeshwari%20(West)%2C%20Mumbai%20-%20400102&t=&z=16&ie=UTF8&iwloc=&output=embed',
-    telephone: ['022-26797243', '9820756491'],
-    email: 'mr.jaghrala@gmail.com',
+      'https://maps.google.com/maps?q=Office%20No.%20103%2C%20Orca%20Heights%2C%20Gonsalves%20Compound%2C%20Marve%20Road%2C%20Malad%20West%2C%20Mumbai%20-%20400095&t=&z=16&ie=UTF8&iwloc=&output=embed',
+    telephone: ['9833490858'],
+    email: 'jagralagroup@gmail.com',
+  },
+  socialLinks: {
+    instagram: 'https://www.instagram.com/jagrala_group?bqrl=dzJxdGlybDR5MnRm',
+    facebook: 'https://www.facebook.com/share/1JA5y11UCK/',
   },
 };
 
