@@ -30,6 +30,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             src={primaryImage.src}
             alt={primaryImage.alt}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
           />
         ) : (

@@ -1,25 +1,53 @@
-import nodemailer from 'nodemailer';
+import { Resend } from 'resend';
 import { z } from 'zod';
 
+function stripControlChars(value: string, preserveNewlines = false): string {
+  const cleaned = value.replace(
+    preserveNewlines
+      ? /[\u0000-\u0009\u000B\u000C\u000E-\u001F\u007F]/g
+      : /[\u0000-\u001F\u007F]/g,
+    ''
+  );
+  return preserveNewlines ? cleaned.replace(/\r\n?/g, '\n') : cleaned.replace(/\s+/g, ' ');
+}
+
+const singleLineString = (max: number, min = 0, minMsg?: string) =>
+  z.preprocess(
+    (val) => (typeof val === 'string' ? stripControlChars(val, false).trim() : val),
+    min > 0 ? z.string().min(min, minMsg).max(max) : z.string().max(max)
+  );
+
 export const enquiryPayloadSchema = z.object({
-  fullName: z.string().trim().min(2, 'Full name is required.').max(120),
-  email: z.string().trim().email('Please provide a valid email address.').max(160),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^[+\d\s()-]{7,20}$/, 'Please provide a valid telephone or mobile number.'),
+  fullName: singleLineString(120, 2, 'Full name is required.'),
+  email: z.preprocess(
+    (val) => (typeof val === 'string' ? stripControlChars(val, false).trim().toLowerCase() : val),
+    z.string().email('Please provide a valid email address.').max(160)
+  ),
+  phone: z.preprocess(
+    (val) => (typeof val === 'string' ? stripControlChars(val, false).trim() : val),
+    z
+      .string()
+      .regex(/^[+\d\s()-]{7,20}$/, 'Please provide a valid telephone or mobile number.')
+      .refine((val) => {
+        const digitCount = val.replace(/\D/g, '').length;
+        return digitCount >= 7 && digitCount <= 15;
+      }, 'Please provide a valid telephone or mobile number.')
+  ),
   enquiryType: z.enum([
     'General Business Enquiry',
     'Project Information',
     'Business Partnership',
     'Other',
   ]),
-  projectName: z.string().trim().max(120).optional(),
-  message: z.string().trim().min(10, 'Please enter a brief message (minimum 10 characters).').max(3000),
+  projectName: singleLineString(120).optional(),
+  message: z.preprocess(
+    (val) => (typeof val === 'string' ? stripControlChars(val, true).trim() : val),
+    z.string().min(10, 'Please enter a brief message (minimum 10 characters).').max(3000)
+  ),
   consent: z.literal(true, {
     errorMap: () => ({ message: 'Consent is required before submitting your enquiry.' }),
   }),
-  website: z.string().optional(), // Honeypot field — must remain empty
+  website: z.string().max(200).optional(), // Honeypot field — must remain empty
 });
 
 export type EnquiryPayload = z.infer<typeof enquiryPayloadSchema>;
@@ -35,16 +63,21 @@ export interface EnquiryResponse {
     | 'DELIVERY_FAILED';
   message: string;
   fieldErrors?: Record<string, string[] | undefined>;
-  missingConfig?: string[];
 }
 
-// Simple in-memory IP rate limiter (best-effort protection against bursts)
+// Best-effort per-instance IP rate limiter against automated bursts
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX_REQUESTS = 10;
 
 function checkRateLimit(clientKey: string): boolean {
   const now = Date.now();
+  if (rateBuckets.size > 500) {
+    for (const [key, bucket] of rateBuckets.entries()) {
+      if (now > bucket.resetAt) rateBuckets.delete(key);
+    }
+  }
+
   const existing = rateBuckets.get(clientKey);
   if (!existing || now > existing.resetAt) {
     rateBuckets.set(clientKey, { count: 1, resetAt: now + RATE_WINDOW_MS });
@@ -57,36 +90,28 @@ function checkRateLimit(clientKey: string): boolean {
   return true;
 }
 
-const DEFAULT_ENQUIRY_RECIPIENT = 'ajshrey6@gmail.com';
-const DEFAULT_SMTP_HOST = 'smtp.gmail.com';
-
-function getMissingEmailConfig(): { provider: 'smtp' | 'resend'; missing: string[] } {
-  const provider =
-    process.env.ENQUIRY_EMAIL_PROVIDER?.toLowerCase() === 'resend' ? 'resend' : 'smtp';
-  const missing: string[] = [];
-
-  if (provider === 'resend') {
-    if (!process.env.RESEND_API_KEY?.trim()) {
-      missing.push('RESEND_API_KEY');
-    }
-    if (!process.env.ENQUIRY_FROM_EMAIL?.trim()) {
-      missing.push('ENQUIRY_FROM_EMAIL');
-    }
-  } else {
-    if (!process.env.SMTP_USER?.trim()) missing.push('SMTP_USER');
-    if (!process.env.SMTP_PASS?.trim()) missing.push('SMTP_PASS');
-  }
-
-  return { provider, missing };
+interface ResendRuntimeConfig {
+  apiKey: string;
+  clientEmail: string;
+  fromEmail: string;
 }
 
-export function getEnquiryServiceStatus() {
-  const { provider, missing } = getMissingEmailConfig();
-  return {
-    configured: missing.length === 0,
-    provider,
-    missingConfig: missing,
-  };
+function getResendConfig(): ResendRuntimeConfig | null {
+  const apiKey = process.env.RESEND_API_KEY?.trim() || '';
+  const clientEmail =
+    process.env.CLIENT_EMAIL?.trim() || process.env.ENQUIRY_RECIPIENT_EMAIL?.trim() || '';
+  const fromEmail =
+    process.env.RESEND_FROM_EMAIL?.trim() || process.env.ENQUIRY_FROM_EMAIL?.trim() || '';
+
+  if (!apiKey || !clientEmail || !fromEmail) {
+    return null;
+  }
+
+  return { apiKey, clientEmail, fromEmail };
+}
+
+export function isEnquiryServiceConfigured(): boolean {
+  return getResendConfig() !== null;
 }
 
 function escapeHtml(input: string): string {
@@ -96,6 +121,15 @@ function escapeHtml(input: string): string {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
+}
+
+function formatSubmissionTimestamp(date: Date): string {
+  const formattedIst = new Intl.DateTimeFormat('en-IN', {
+    dateStyle: 'medium',
+    timeStyle: 'medium',
+    timeZone: 'Asia/Kolkata',
+  }).format(date);
+  return `${formattedIst} IST (${date.toISOString()})`;
 }
 
 export async function processEnquirySubmission(
@@ -108,7 +142,19 @@ export async function processEnquirySubmission(
       body: {
         ok: false,
         code: 'RATE_LIMITED',
-        message: 'Too many enquiry attempts from this connection. Please wait a few minutes and try again.',
+        message:
+          'Too many enquiry attempts from this connection. Please wait a few minutes and try again.',
+      },
+    };
+  }
+
+  if (!rawBody || typeof rawBody !== 'object' || Array.isArray(rawBody)) {
+    return {
+      status: 400,
+      body: {
+        ok: false,
+        code: 'VALIDATION_ERROR',
+        message: 'Invalid enquiry submission payload.',
       },
     };
   }
@@ -128,7 +174,7 @@ export async function processEnquirySubmission(
 
   const data = parsed.data;
 
-  // Honeypot anti-spam check
+  // Reject automated submissions that populate the hidden honeypot field
   if (data.website && data.website.trim().length > 0) {
     return {
       status: 400,
@@ -140,106 +186,81 @@ export async function processEnquirySubmission(
     };
   }
 
-  const { provider, missing } = getMissingEmailConfig();
-  if (missing.length > 0) {
+  const config = getResendConfig();
+  if (!config) {
+    console.error('[enquiryHandler] Email service unavailable: missing Resend env configuration.');
     return {
       status: 503,
       body: {
         ok: false,
         code: 'SERVICE_UNCONFIGURED',
         message:
-          'Automated email delivery is not yet configured on this server. Please configure the required environment variables before enabling live submissions.',
-        missingConfig: missing,
+          'Online enquiry delivery is temporarily unavailable. Please try again later or contact our office directly.',
       },
     };
   }
 
-  const recipient = process.env.ENQUIRY_RECIPIENT_EMAIL?.trim() || DEFAULT_ENQUIRY_RECIPIENT;
-  const fromAddress =
-    process.env.ENQUIRY_FROM_EMAIL?.trim() || process.env.SMTP_USER?.trim() || recipient;
-
-  const subject = `[Jagrala Group Enquiry] ${data.enquiryType}${
-    data.projectName ? ` — ${data.projectName}` : ''
-  }`;
+  const submittedAt = formatSubmissionTimestamp(new Date());
+  const projectDisplay = data.projectName || 'Not specified';
+  const subject = 'New Property Enquiry - Jagrala Group';
 
   const textBody = [
-    `New Corporate Website Enquiry — Jagrala Group`,
-    `--------------------------------------------------`,
-    `Name:         ${data.fullName}`,
-    `Email:        ${data.email}`,
-    `Phone:        ${data.phone}`,
-    `Enquiry Type: ${data.enquiryType}`,
-    data.projectName ? `Project:      ${data.projectName}` : null,
-    `Consent:      Confirmed`,
-    ``,
-    `Message:`,
+    'New Property Enquiry - Jagrala Group',
+    '--------------------------------------------------',
+    `Customer Name:            ${data.fullName}`,
+    `Customer Email:           ${data.email}`,
+    `Contact Number:           ${data.phone}`,
+    `Property / Project Name:  ${projectDisplay}`,
+    `Property / Enquiry Type:  ${data.enquiryType}`,
+    `Submission Date & Time:   ${submittedAt}`,
+    '',
+    'Customer Message:',
     data.message,
-  ]
-    .filter(Boolean)
-    .join('\n');
+  ].join('\n');
 
   const htmlBody = `
     <div style="font-family: Arial, sans-serif; color: #171A1B; max-width: 640px;">
-      <h2 style="font-family: Georgia, serif; border-bottom: 1px solid #A58B65; padding-bottom: 8px;">
-        Jagrala Group — Corporate Enquiry
+      <h2 style="font-family: Georgia, serif; border-bottom: 1px solid #A58B65; padding-bottom: 8px; margin-bottom: 16px;">
+        New Property Enquiry - Jagrala Group
       </h2>
       <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
-        <tr><td style="padding: 6px 0; font-weight: bold; width: 140px;">Full Name</td><td>${escapeHtml(data.fullName)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Email</td><td>${escapeHtml(data.email)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Phone</td><td>${escapeHtml(data.phone)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Enquiry Type</td><td>${escapeHtml(data.enquiryType)}</td></tr>
-        ${
-          data.projectName
-            ? `<tr><td style="padding: 6px 0; font-weight: bold;">Project</td><td>${escapeHtml(data.projectName)}</td></tr>`
-            : ''
-        }
+        <tr><td style="padding: 6px 0; font-weight: bold; width: 190px;">Customer Name</td><td>${escapeHtml(data.fullName)}</td></tr>
+        <tr><td style="padding: 6px 0; font-weight: bold;">Customer Email</td><td>${escapeHtml(data.email)}</td></tr>
+        <tr><td style="padding: 6px 0; font-weight: bold;">Contact Number</td><td>${escapeHtml(data.phone)}</td></tr>
+        <tr><td style="padding: 6px 0; font-weight: bold;">Property / Project Name</td><td>${escapeHtml(projectDisplay)}</td></tr>
+        <tr><td style="padding: 6px 0; font-weight: bold;">Property / Enquiry Type</td><td>${escapeHtml(data.enquiryType)}</td></tr>
+        <tr><td style="padding: 6px 0; font-weight: bold;">Submission Date &amp; Time</td><td>${escapeHtml(submittedAt)}</td></tr>
       </table>
-      <p style="font-weight: bold; margin-bottom: 6px;">Message:</p>
+      <p style="font-weight: bold; margin-bottom: 6px;">Customer Message:</p>
       <div style="background: #F2EFE8; padding: 14px; border-left: 3px solid #A58B65; white-space: pre-wrap;">${escapeHtml(data.message)}</div>
     </div>
   `;
 
   try {
-    if (provider === 'resend') {
-      const res = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-          'Content-Type': 'application/json',
+    const resend = new Resend(config.apiKey);
+    const { data: sendResult, error } = await resend.emails.send({
+      from: config.fromEmail,
+      to: [config.clientEmail],
+      replyTo: data.email,
+      subject,
+      text: textBody,
+      html: htmlBody,
+    });
+
+    if (error || !sendResult?.id) {
+      console.error('[enquiryHandler] Resend rejected enquiry email:', {
+        name: error?.name ?? 'UnknownError',
+        statusCode: error?.statusCode ?? null,
+      });
+      return {
+        status: 502,
+        body: {
+          ok: false,
+          code: 'DELIVERY_FAILED',
+          message:
+            'We could not deliver your enquiry at this moment. Please try again later or contact our office directly.',
         },
-        body: JSON.stringify({
-          from: fromAddress,
-          to: [recipient],
-          reply_to: data.email,
-          subject,
-          text: textBody,
-          html: htmlBody,
-        }),
-      });
-      if (!res.ok) {
-        throw new Error(`Resend API error (${res.status})`);
-      }
-    } else {
-      const smtpHost = process.env.SMTP_HOST?.trim() || DEFAULT_SMTP_HOST;
-      const port = Number(process.env.SMTP_PORT || '587');
-      const secure = process.env.SMTP_SECURE === 'true' || port === 465;
-      const transporter = nodemailer.createTransport({
-        host: smtpHost,
-        port,
-        secure,
-        auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS,
-        },
-      });
-      await transporter.sendMail({
-        from: fromAddress,
-        to: recipient,
-        replyTo: data.email,
-        subject,
-        text: textBody,
-        html: htmlBody,
-      });
+      };
     }
 
     return {
@@ -247,19 +268,18 @@ export async function processEnquirySubmission(
       body: {
         ok: true,
         code: 'SENT',
-        message:
-          'Thank you. Your enquiry has been received and transmitted to the Jagrala Group team.',
+        message: 'Thank you. Your enquiry has been sent to the Jagrala Group team.',
       },
     };
-  } catch (err) {
-    console.error('[enquiryHandler] Delivery failed:', err);
+  } catch {
+    console.error('[enquiryHandler] Unexpected error during Resend dispatch.');
     return {
       status: 502,
       body: {
         ok: false,
         code: 'DELIVERY_FAILED',
         message:
-          'We could not deliver your enquiry at this moment due to a mail-server error. Please try again later.',
+          'We could not deliver your enquiry at this moment. Please try again later or contact our office directly.',
       },
     };
   }

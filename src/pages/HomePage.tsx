@@ -13,8 +13,8 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="Jagrala Group | Real Estate & Infrastructure Development (Est. 1971)"
-        description="Jagrala Group is a Mumbai-based real estate and infrastructure development group with a business history dating back to 1971."
+        title="Jaghrala Group | Real Estate Developers"
+        description="Discover Jaghrala Group, its real estate developments, projects, leadership and commitment to quality."
         path="/"
         ogImage="/assets/architecture/hero-architecture.jpg"
       />

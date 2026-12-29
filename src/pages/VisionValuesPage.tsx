@@ -9,8 +9,8 @@ export function VisionValuesPage() {
   return (
     <>
       <SeoHead
-        title="Vision & Values | Jagrala Group"
-        description="Jagrala Group’s vision emphasizes sustainable growth, client value, integrity, honesty, fairness, quality-focused development, and customer satisfaction."
+        title="Vision & Values | Jaghrala Group"
+        description="Explore Jaghrala Group’s corporate vision, ethical business principles, construction quality standards, and commitment to long-term client value."
         path="/vision-and-values"
         breadcrumbs={[
           { name: 'Home', path: '/' },

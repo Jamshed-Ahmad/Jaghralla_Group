@@ -1,4 +1,8 @@
 import { useEffect } from 'react';
+import { COMPANY_INFO } from '@/data/company';
+
+export const DEFAULT_SITE_URL = 'https://jagralagroup.com';
+const DEFAULT_OG_IMAGE_PATH = '/assets/architecture/hero-architecture.jpg';
 
 export interface BreadcrumbItem {
   name: string;
@@ -11,6 +15,22 @@ export interface SeoConfig {
   path: string;
   breadcrumbs?: BreadcrumbItem[];
   ogImage?: string;
+  noIndex?: boolean;
+}
+
+function getSiteOrigin(): string {
+  const configured = (import.meta.env.VITE_SITE_URL as string | undefined)?.trim();
+  const base = configured && /^https?:\/\//i.test(configured) ? configured : DEFAULT_SITE_URL;
+  return base.replace(/\/+$/, '');
+}
+
+function buildAbsoluteUrl(origin: string, rawPath: string): string {
+  const cleanPath = rawPath.split('?')[0].split('#')[0];
+  if (!cleanPath || cleanPath === '/') {
+    return `${origin}/`;
+  }
+  const normalized = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
+  return `${origin}${normalized.replace(/\/+$/, '')}`;
 }
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -23,71 +43,103 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   el.setAttribute('content', content);
 }
 
-export function useSeoHead({ title, description, path, breadcrumbs, ogImage }: SeoConfig) {
+export function useSeoHead({
+  title,
+  description,
+  path,
+  breadcrumbs,
+  ogImage,
+  noIndex = false,
+}: SeoConfig) {
   useEffect(() => {
-    const fullTitle = title.includes('Jagrala Group')
-      ? title
-      : `${title} | Jagrala Group`;
+    const fullTitle =
+      title.includes('|') || /jagh?rala group/i.test(title)
+        ? title
+        : `${title} | Jaghrala Group`;
     document.title = fullTitle;
 
+    const origin = getSiteOrigin();
+    const canonicalHref = buildAbsoluteUrl(origin, path);
+    const resolvedOgImage = ogImage
+      ? ogImage.startsWith('http')
+        ? ogImage
+        : `${origin}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`
+      : `${origin}${DEFAULT_OG_IMAGE_PATH}`;
+
     upsertMeta('name', 'description', description);
+    upsertMeta('name', 'robots', noIndex ? 'noindex, nofollow' : 'index, follow');
+
+    let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = canonicalHref;
+
+    // Open Graph metadata
+    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:site_name', 'Jaghrala Group');
+    upsertMeta('property', 'og:locale', 'en_IN');
     upsertMeta('property', 'og:title', fullTitle);
     upsertMeta('property', 'og:description', description);
-    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:url', canonicalHref);
+    upsertMeta('property', 'og:image', resolvedOgImage);
 
-    const configuredSiteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(
-      /\/$/,
-      ''
-    );
+    // Twitter Card metadata
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
+    upsertMeta('name', 'twitter:title', fullTitle);
+    upsertMeta('name', 'twitter:description', description);
+    upsertMeta('name', 'twitter:image', resolvedOgImage);
 
-    if (configuredSiteUrl) {
-      const canonicalHref = `${configuredSiteUrl}${path.startsWith('/') ? path : `/${path}`}`;
-      let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-      if (!canonical) {
-        canonical = document.createElement('link');
-        canonical.rel = 'canonical';
-        document.head.appendChild(canonical);
-      }
-      canonical.href = canonicalHref;
-      upsertMeta('property', 'og:url', canonicalHref);
-      if (ogImage) {
-        upsertMeta(
-          'property',
-          'og:image',
-          ogImage.startsWith('http') ? ogImage : `${configuredSiteUrl}${ogImage}`
-        );
-      }
-    }
-
-    // Verified Organization structured data (no fabricated phone, address, ratings, or prices)
     const orgSchema: Record<string, unknown> = {
-      '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: 'Jagrala Group',
-      foundingDate: '1971',
+      '@id': `${origin}/#organization`,
+      name: 'Jaghrala Group',
+      alternateName: 'Jagrala Group',
+      url: `${origin}/`,
+      logo: `${origin}/assets/logo/Logo-transparent.png`,
+      foundingDate: String(COMPANY_INFO.establishedYear),
       description:
-        'Privately owned real estate and infrastructure development group active across Mumbai and Maharashtra, India.',
+        'Real estate and infrastructure development group active across Mumbai and Maharashtra, India since 1971.',
+      email: COMPANY_INFO.contactDocumented.email,
+      telephone: ['+91-22-26797243', '+91-9820756491'],
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress:
+          '109, 1st Floor, Abba Residency, Opp. Railway Station, Jogeshwari (West)',
+        addressLocality: 'Mumbai',
+        addressRegion: 'Maharashtra',
+        postalCode: '400102',
+        addressCountry: 'IN',
+      },
       areaServed: {
         '@type': 'Place',
-        name: 'Mumbai and Maharashtra, India',
+        name: COMPANY_INFO.geography,
       },
     };
 
-    if (configuredSiteUrl) {
-      orgSchema.url = configuredSiteUrl;
-    }
+    const websiteSchema: Record<string, unknown> = {
+      '@type': 'WebSite',
+      '@id': `${origin}/#website`,
+      name: 'Jaghrala Group',
+      alternateName: 'Jagrala Group',
+      url: `${origin}/`,
+      publisher: {
+        '@id': `${origin}/#organization`,
+      },
+    };
 
-    const graph: Record<string, unknown>[] = [orgSchema];
+    const graph: Record<string, unknown>[] = [orgSchema, websiteSchema];
 
-    if (breadcrumbs && breadcrumbs.length > 0 && configuredSiteUrl) {
+    if (breadcrumbs && breadcrumbs.length > 0) {
       graph.push({
-        '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: breadcrumbs.map((crumb, index) => ({
           '@type': 'ListItem',
           position: index + 1,
           name: crumb.name,
-          item: `${configuredSiteUrl}${crumb.path}`,
+          item: buildAbsoluteUrl(origin, crumb.path),
         })),
       });
     }
@@ -101,6 +153,9 @@ export function useSeoHead({ title, description, path, breadcrumbs, ogImage }: S
       ldScript.setAttribute('data-aa-schema', 'true');
       document.head.appendChild(ldScript);
     }
-    ldScript.textContent = JSON.stringify(graph.length === 1 ? graph[0] : { '@graph': graph });
-  }, [title, description, path, breadcrumbs, ogImage]);
+    ldScript.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    });
+  }, [title, description, path, breadcrumbs, ogImage, noIndex]);
 }

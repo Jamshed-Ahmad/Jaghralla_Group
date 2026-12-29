@@ -12,8 +12,8 @@ export function ExpertisePage() {
   return (
     <>
       <SeoHead
-        title="Our Expertise | Jagrala Group"
-        description="Explore Jagrala Group’s capabilities across real estate development, land development, land banking, residential, commercial, construction, and infrastructure."
+        title="Expertise & Capabilities | Jaghrala Group"
+        description="Explore Jaghrala Group’s development expertise across land banking, residential and commercial projects, construction, and infrastructure in Mumbai."
         path="/expertise"
         breadcrumbs={[
           { name: 'Home', path: '/' },

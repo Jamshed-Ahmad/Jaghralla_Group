@@ -28,9 +28,10 @@ export function ProjectDetailsPage() {
     return (
       <>
         <SeoHead
-          title="Project Not Found | Jagrala Group"
+          title="Project Not Found | Jaghrala Group"
           description="The requested development record could not be located."
           path={`/projects/${slug ?? ''}`}
+          noIndex
         />
         <PageBanner
           eyebrow="Portfolio"
@@ -62,10 +63,10 @@ export function ProjectDetailsPage() {
   return (
     <>
       <SeoHead
-        title={`${project.name} | Jagrala Group`}
+        title={`${project.name}${project.location ? ` (${project.location})` : ''} | Jaghrala Group`}
         description={
           project.description ||
-          `${project.name} — development in the Jagrala Group portfolio.`
+          `${project.name} — real estate development in the Jaghrala Group portfolio.`
         }
         path={`/projects/${project.slug}`}
         ogImage={project.images[0]?.src}

@@ -17,8 +17,8 @@ export function AboutPage() {
   return (
     <>
       <SeoHead
-        title="About Us | Jagrala Group"
-        description="Learn about Jagrala Group, a privately owned real estate and infrastructure development group active across Mumbai and Maharashtra since 1971."
+        title="About Jaghrala Group | Real Estate Developers Since 1971"
+        description="Learn about Jaghrala Group, a privately owned real estate and infrastructure development enterprise active across Mumbai and Maharashtra since 1971."
         path="/about"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -91,12 +91,30 @@ export function AboutPage() {
                     <img
                       src="/assets/logo/Logo-transparent.png"
                       alt="Official Jagrala Group logo"
+                      decoding="async"
                       className="h-full w-full object-contain"
                     />
                   </div>
                   <p className="text-xs leading-relaxed text-[#77766F]">
                     Official Jagrala Group emblem preserved in original proportions.
                   </p>
+                </div>
+
+                <div className="pt-3 border-t border-[#171A1B]/12 flex flex-wrap gap-5 text-xs font-semibold uppercase tracking-[0.16em]">
+                  <Link
+                    to="/leadership"
+                    className="inline-flex items-center gap-1.5 text-[#171A1B] hover:text-[#A58B65] transition-colors"
+                  >
+                    <span>Our Leadership</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    to="/projects"
+                    className="inline-flex items-center gap-1.5 text-[#171A1B] hover:text-[#A58B65] transition-colors"
+                  >
+                    <span>View All Projects</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
             </Reveal>

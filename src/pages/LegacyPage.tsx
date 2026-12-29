@@ -9,8 +9,8 @@ export function LegacyPage() {
   return (
     <>
       <SeoHead
-        title="Our Legacy | Jagrala Group"
-        description="Explore the generational history of Jagrala Group from Suleman Karimad Jagrala in 1971 and Akbar Suleman Jagrala in 1989 to Chairman Munaf Jaghrala."
+        title="Our Legacy & Heritage Since 1971 | Jaghrala Group"
+        description="Explore the generational real estate heritage of Jaghrala Group from Suleman Karimad Jagrala in 1971 and Akbar Suleman Jagrala in 1989 to Chairman Munaf Jaghrala."
         path="/legacy"
         breadcrumbs={[
           { name: 'Home', path: '/' },

@@ -7,9 +7,10 @@ export function NotFoundPage() {
   return (
     <>
       <SeoHead
-        title="Page Not Found | Jagrala Group"
-        description="The requested page on the Jagrala Group corporate website could not be found."
+        title="Page Not Found | Jaghrala Group"
+        description="The requested page on the Jaghrala Group website could not be found."
         path="/404"
+        noIndex
       />
       <PageBanner
         eyebrow="404"

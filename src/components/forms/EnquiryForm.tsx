@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle, CheckCircle2, Info, Loader2, Mail, Send } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -34,39 +34,9 @@ const enquirySchema = z.object({
 
 type EnquiryFormValues = z.infer<typeof enquirySchema>;
 
-interface ServiceStatus {
-  configured: boolean;
-  provider: 'smtp' | 'resend';
-  missingConfig: string[];
-}
-
 interface SubmissionFeedback {
-  type: 'success' | 'unavailable' | 'error';
+  type: 'success' | 'error';
   message: string;
-  missingConfig?: string[];
-  mailtoHref?: string;
-}
-
-const ENQUIRY_RECIPIENT_FALLBACK = 'ajshrey6@gmail.com';
-
-function buildEnquiryMailto(values: EnquiryFormValues): string {
-  const subject = `[Jagrala Group Enquiry] ${values.enquiryType}${
-    values.projectName ? ` - ${values.projectName}` : ''
-  }`;
-  const body = [
-    `Name: ${values.fullName}`,
-    `Email: ${values.email}`,
-    `Phone: ${values.phone}`,
-    `Enquiry Type: ${values.enquiryType}`,
-    values.projectName ? `Project: ${values.projectName}` : null,
-    '',
-    'Message:',
-    values.message,
-  ]
-    .filter((line): line is string => line !== null)
-    .join('\n');
-
-  return `mailto:${ENQUIRY_RECIPIENT_FALLBACK}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 interface EnquiryFormProps {
@@ -74,7 +44,6 @@ interface EnquiryFormProps {
 }
 
 export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
-  const [serviceStatus, setServiceStatus] = useState<ServiceStatus | null>(null);
   const [feedback, setFeedback] = useState<SubmissionFeedback | null>(null);
 
   const {
@@ -99,31 +68,8 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
 
   const selectedEnquiryType = watch('enquiryType');
 
-  useEffect(() => {
-    let mounted = true;
-    fetch('/api/enquiry')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: ServiceStatus | null) => {
-        if (mounted && data) {
-          setServiceStatus(data);
-        }
-      })
-      .catch(() => {
-        // Endpoint unreachable (e.g. static-only hosting without API route)
-        if (mounted) {
-          setServiceStatus({
-            configured: false,
-            provider: 'smtp',
-            missingConfig: ['API_ENDPOINT_UNAVAILABLE'],
-          });
-        }
-      });
-    return () => {
-      mounted = false;
-    };
-  }, []);
-
   const onSubmit = async (values: EnquiryFormValues) => {
+    if (isSubmitting) return;
     setFeedback(null);
     try {
       const response = await fetch('/api/enquiry', {
@@ -134,9 +80,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
 
       const payload = (await response.json().catch(() => null)) as {
         ok?: boolean;
-        code?: string;
         message?: string;
-        missingConfig?: string[];
       } | null;
 
       if (response.ok && payload?.ok) {
@@ -144,7 +88,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
           type: 'success',
           message:
             payload.message ||
-            'Your enquiry has been transmitted to the Jagrala Group team.',
+            'Thank you. Your enquiry has been sent to the Jagrala Group team.',
         });
         reset({
           fullName: '',
@@ -159,29 +103,17 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
         return;
       }
 
-      if (response.status === 503 || payload?.code === 'SERVICE_UNCONFIGURED') {
-        setFeedback({
-          type: 'unavailable',
-          message:
-            'Direct server email delivery is not activated yet. You can send this enquiry directly via your email app below.',
-          missingConfig: payload?.missingConfig,
-          mailtoHref: buildEnquiryMailto(values),
-        });
-        return;
-      }
-
       setFeedback({
         type: 'error',
         message:
           payload?.message ||
-          'We were unable to process your enquiry. Please review your details and try again.',
+          'We were unable to send your enquiry right now. Please review your details and try again.',
       });
     } catch {
       setFeedback({
-        type: 'unavailable',
+        type: 'error',
         message:
-          'Direct server email delivery is currently unreachable. You can send this enquiry directly via your email app below.',
-        mailtoHref: buildEnquiryMailto(values),
+          'Unable to reach the enquiry service right now. Please check your connection and try again.',
       });
     }
   };
@@ -199,24 +131,6 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
           Complete the form below for corporate, project, or partnership enquiries.
         </p>
       </div>
-
-      {serviceStatus && !serviceStatus.configured ? (
-        <div
-          role="status"
-          className="mb-8 flex items-start gap-3.5 rounded-xl border border-[#A58B65]/50 bg-[#F2EFE8] p-4 text-sm text-[#171A1B]"
-        >
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#876F4C]" aria-hidden="true" />
-          <div className="space-y-1">
-            <p className="font-semibold text-[#171A1B]">
-              Email Delivery Pending Server Configuration
-            </p>
-            <p className="text-xs leading-relaxed text-[#77766F]">
-              Direct automated server email delivery is pending mail-server credentials. Submitting
-              this form will prepare a pre-filled enquiry message ready to send from your email app.
-            </p>
-          </div>
-        </div>
-      ) : null}
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
         {/* Honeypot anti-spam field */}
@@ -396,30 +310,15 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
             className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${
               feedback.type === 'success'
                 ? 'border-emerald-700/30 bg-emerald-50 text-emerald-950'
-                : feedback.type === 'unavailable'
-                  ? 'border-[#A58B65] bg-[#F2EFE8] text-[#171A1B]'
-                  : 'border-red-700/30 bg-red-50 text-red-950'
+                : 'border-red-700/30 bg-red-50 text-red-950'
             }`}
           >
             {feedback.type === 'success' ? (
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
-            ) : feedback.type === 'unavailable' ? (
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#876F4C]" aria-hidden="true" />
             ) : (
               <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-700" aria-hidden="true" />
             )}
-            <div className="space-y-2.5">
-              <p className="font-medium">{feedback.message}</p>
-              {feedback.mailtoHref ? (
-                <a
-                  href={feedback.mailtoHref}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#171A1B] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2EFE8] transition-colors hover:bg-[#A58B65] hover:text-[#171A1B]"
-                >
-                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Send via Email App</span>
-                </a>
-              ) : null}
-            </div>
+            <p className="font-medium">{feedback.message}</p>
           </div>
         ) : null}
 

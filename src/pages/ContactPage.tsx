@@ -14,8 +14,8 @@ export function ContactPage() {
   return (
     <>
       <SeoHead
-        title="Contact Us | Jagrala Group"
-        description="Contact Jagrala Group for business enquiries, project information, and development partnerships across Mumbai and Maharashtra."
+        title="Contact Us | Jaghrala Group"
+        description="Contact Jaghrala Group’s Jogeshwari West, Mumbai office for real estate enquiries, project information, and development partnerships."
         path="/contact"
         breadcrumbs={[
           { name: 'Home', path: '/' },

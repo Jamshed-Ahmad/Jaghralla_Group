@@ -68,6 +68,7 @@ function PortraitFrame({ member }: { member: LeadershipMember }) {
                   src={member.portraitPath}
                   alt={member.portraitAlt ?? `${displayName} — ${displayDesignation}`}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>

@@ -13,9 +13,10 @@ export function LeadershipPage() {
   return (
     <>
       <SeoHead
-        title="Our Leadership & Management | Jagrala Group"
-        description="Meet the leadership and management structure of Jagrala Group, chaired by Mr. Munaf Jaghrala."
+        title="Leadership & Management | Jaghrala Group"
+        description="Meet the executive leadership guiding Jaghrala Group’s real estate developments and corporate operations across Mumbai and Maharashtra."
         path="/leadership"
+        ogImage="/assets/team/munaf-jaghrala.jpg"
         breadcrumbs={[
           { name: 'Home', path: '/' },
           { name: 'Leadership & Management', path: '/leadership' },
