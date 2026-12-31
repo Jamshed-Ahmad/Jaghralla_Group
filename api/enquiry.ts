@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { processEnquirySubmission } from '../server/enquiryHandler';
+import { processEnquirySubmission } from '../server/enquiryHandler.js';
 
 const MAX_BODY_BYTES = 32 * 1024;
 
