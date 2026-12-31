@@ -90,6 +90,9 @@ function checkRateLimit(clientKey: string): boolean {
   return true;
 }
 
+const DEFAULT_FROM_EMAIL = 'Jaghrala Group <website@jagralagroup.com>';
+const EMAIL_CHECK = z.string().email();
+
 interface ResendRuntimeConfig {
   apiKey: string;
   clientEmail: string;
@@ -101,9 +104,11 @@ function getResendConfig(): ResendRuntimeConfig | null {
   const clientEmail =
     process.env.CLIENT_EMAIL?.trim() || process.env.ENQUIRY_RECIPIENT_EMAIL?.trim() || '';
   const fromEmail =
-    process.env.RESEND_FROM_EMAIL?.trim() || process.env.ENQUIRY_FROM_EMAIL?.trim() || '';
+    process.env.RESEND_FROM_EMAIL?.trim() ||
+    process.env.ENQUIRY_FROM_EMAIL?.trim() ||
+    DEFAULT_FROM_EMAIL;
 
-  if (!apiKey || !clientEmail || !fromEmail) {
+  if (!apiKey || !clientEmail || !EMAIL_CHECK.safeParse(clientEmail).success) {
     return null;
   }
 
@@ -194,24 +199,23 @@ export async function processEnquirySubmission(
       body: {
         ok: false,
         code: 'SERVICE_UNCONFIGURED',
-        message:
-          'Online enquiry delivery is temporarily unavailable. Please try again later or contact our office directly.',
+        message: 'Unable to submit your enquiry at the moment. Please try again later.',
       },
     };
   }
 
   const submittedAt = formatSubmissionTimestamp(new Date());
   const projectDisplay = data.projectName || 'Not specified';
-  const subject = 'New Property Enquiry - Jagrala Group';
+  const subject = 'New Website Enquiry - Jaghrala Group';
 
   const textBody = [
-    'New Property Enquiry - Jagrala Group',
+    'New Website Enquiry - Jaghrala Group',
     '--------------------------------------------------',
     `Customer Name:            ${data.fullName}`,
     `Customer Email:           ${data.email}`,
     `Contact Number:           ${data.phone}`,
-    `Property / Project Name:  ${projectDisplay}`,
-    `Property / Enquiry Type:  ${data.enquiryType}`,
+    `Enquiry Type:             ${data.enquiryType}`,
+    `Project / Property Name:  ${projectDisplay}`,
     `Submission Date & Time:   ${submittedAt}`,
     '',
     'Customer Message:',
@@ -219,20 +223,29 @@ export async function processEnquirySubmission(
   ].join('\n');
 
   const htmlBody = `
-    <div style="font-family: Arial, sans-serif; color: #171A1B; max-width: 640px;">
-      <h2 style="font-family: Georgia, serif; border-bottom: 1px solid #A58B65; padding-bottom: 8px; margin-bottom: 16px;">
-        New Property Enquiry - Jagrala Group
-      </h2>
-      <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
-        <tr><td style="padding: 6px 0; font-weight: bold; width: 190px;">Customer Name</td><td>${escapeHtml(data.fullName)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Customer Email</td><td>${escapeHtml(data.email)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Contact Number</td><td>${escapeHtml(data.phone)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Property / Project Name</td><td>${escapeHtml(projectDisplay)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Property / Enquiry Type</td><td>${escapeHtml(data.enquiryType)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: bold;">Submission Date &amp; Time</td><td>${escapeHtml(submittedAt)}</td></tr>
-      </table>
-      <p style="font-weight: bold; margin-bottom: 6px;">Customer Message:</p>
-      <div style="background: #F2EFE8; padding: 14px; border-left: 3px solid #A58B65; white-space: pre-wrap;">${escapeHtml(data.message)}</div>
+    <div style="margin: 0; padding: 16px; background-color: #F2EFE8; font-family: Arial, Helvetica, sans-serif; color: #171A1B;">
+      <div style="max-width: 640px; margin: 0 auto; background-color: #FFFFFF; border: 1px solid #E2DDD2; border-radius: 12px; overflow: hidden;">
+        <div style="background-color: #171A1B; padding: 20px 24px; border-bottom: 2px solid #A58B65;">
+          <p style="margin: 0; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #A58B65; font-weight: bold;">
+            Jaghrala Group
+          </p>
+          <h2 style="margin: 6px 0 0; font-family: Georgia, serif; font-size: 22px; font-weight: normal; color: #F2EFE8;">
+            New Website Enquiry
+          </h2>
+        </div>
+        <div style="padding: 24px;">
+          <table role="presentation" style="width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14px;">
+            <tr><td style="padding: 8px 12px 8px 0; font-weight: bold; color: #77766F; width: 170px; vertical-align: top;">Customer Name</td><td style="padding: 8px 0; color: #171A1B;">${escapeHtml(data.fullName)}</td></tr>
+            <tr><td style="padding: 8px 12px 8px 0; font-weight: bold; color: #77766F; vertical-align: top;">Customer Email</td><td style="padding: 8px 0; color: #171A1B;">${escapeHtml(data.email)}</td></tr>
+            <tr><td style="padding: 8px 12px 8px 0; font-weight: bold; color: #77766F; vertical-align: top;">Contact Number</td><td style="padding: 8px 0; color: #171A1B;">${escapeHtml(data.phone)}</td></tr>
+            <tr><td style="padding: 8px 12px 8px 0; font-weight: bold; color: #77766F; vertical-align: top;">Enquiry Type</td><td style="padding: 8px 0; color: #171A1B;">${escapeHtml(data.enquiryType)}</td></tr>
+            <tr><td style="padding: 8px 12px 8px 0; font-weight: bold; color: #77766F; vertical-align: top;">Property / Project</td><td style="padding: 8px 0; color: #171A1B;">${escapeHtml(projectDisplay)}</td></tr>
+            <tr><td style="padding: 8px 12px 8px 0; font-weight: bold; color: #77766F; vertical-align: top;">Submitted On</td><td style="padding: 8px 0; color: #171A1B;">${escapeHtml(submittedAt)}</td></tr>
+          </table>
+          <p style="margin: 0 0 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #77766F;">Customer Message</p>
+          <div style="background-color: #F2EFE8; padding: 14px 16px; border-left: 3px solid #A58B65; border-radius: 6px; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${escapeHtml(data.message)}</div>
+        </div>
+      </div>
     </div>
   `;
 
@@ -257,8 +270,7 @@ export async function processEnquirySubmission(
         body: {
           ok: false,
           code: 'DELIVERY_FAILED',
-          message:
-            'We could not deliver your enquiry at this moment. Please try again later or contact our office directly.',
+          message: 'Unable to submit your enquiry at the moment. Please try again later.',
         },
       };
     }
@@ -268,7 +280,8 @@ export async function processEnquirySubmission(
       body: {
         ok: true,
         code: 'SENT',
-        message: 'Thank you. Your enquiry has been sent to the Jagrala Group team.',
+        message:
+          'Thank you for contacting Jaghrala Group. Your enquiry has been submitted successfully. Our team will contact you shortly.',
       },
     };
   } catch {
@@ -278,8 +291,7 @@ export async function processEnquirySubmission(
       body: {
         ok: false,
         code: 'DELIVERY_FAILED',
-        message:
-          'We could not deliver your enquiry at this moment. Please try again later or contact our office directly.',
+        message: 'Unable to submit your enquiry at the moment. Please try again later.',
       },
     };
   }

@@ -13,7 +13,11 @@ const enquirySchema = z.object({
     .regex(
       /^[+\d\s()-]{7,20}$/,
       'Please enter a valid contact number (e.g. +91 98200 00000 or 022-26790000).'
-    ),
+    )
+    .refine((val) => {
+      const digits = val.replace(/\D/g, '').length;
+      return digits >= 7 && digits <= 15;
+    }, 'Please enter a valid contact number (e.g. +91 98200 00000 or 022-26790000).'),
   enquiryType: z.enum([
     'General Business Enquiry',
     'Project Information',
@@ -88,7 +92,7 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
           type: 'success',
           message:
             payload.message ||
-            'Thank you. Your enquiry has been sent to the Jagrala Group team.',
+            'Thank you for contacting Jaghrala Group. Your enquiry has been submitted successfully. Our team will contact you shortly.',
         });
         reset({
           fullName: '',
@@ -107,13 +111,12 @@ export function EnquiryForm({ defaultProjectName = '' }: EnquiryFormProps) {
         type: 'error',
         message:
           payload?.message ||
-          'We were unable to send your enquiry right now. Please review your details and try again.',
+          'Unable to submit your enquiry at the moment. Please try again later.',
       });
     } catch {
       setFeedback({
         type: 'error',
-        message:
-          'Unable to reach the enquiry service right now. Please check your connection and try again.',
+        message: 'Unable to submit your enquiry at the moment. Please try again later.',
       });
     }
   };
